@@ -1,0 +1,14 @@
+{
+  "name": "as-operations-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Site vitrine d'AS Operations",
+  "scripts": {
+    "build:3d": "esbuild src/lap3d/main.js --bundle --minify --format=iife --outfile=lap3d.js",
+    "dev": "npx serve ."
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
