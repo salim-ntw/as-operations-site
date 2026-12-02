@@ -51,9 +51,14 @@ const serve = sirv('.', {
   dev: false,
   gzip: true,
   maxAge: 3600,
-  setHeaders: (res, pathname) => res.setHeader('Cache-Control',
-    pathname === '/' || pathname === '/index.html' ? 'no-cache'
-      : 'public, max-age=3600, must-revalidate')
+  setHeaders: (res, pathname) => {
+    // média : cache long et immutable (noms de fichiers jamais modifiés à chaud) ;
+    // HTML : pas de cache pour déployer les mises à jour immédiatement.
+    const media = /\.(mp4|jpe?g|png|webp|avif|svg|ico|woff2?)$/.test(pathname);
+    res.setHeader('Cache-Control',
+      pathname === '/' || pathname === '/index.html' ? 'no-cache'
+        : media ? 'public, max-age=2592000, immutable' : 'public, max-age=3600');
+  }
 });
 
 function readBody(req) {
