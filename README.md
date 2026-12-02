@@ -52,8 +52,28 @@ npm run build:3d   # recompile src/lap3d/main.js -> lap3d.js
 
 ## Mettre en ligne
 
+### Dokploy (conteneur Docker)
+
+Le dépôt contient tout ce qu'il faut : un `Dockerfile` qui sert le site et l'API du formulaire (`/api/contact`) dans un seul conteneur Node.
+
+1. Dans Dokploy, créer une application de type **Docker Compose** (ou « Application ») à partir du repo GitHub (`salim-ntw/as-operations-site`).
+2. Renseigner les variables d'environnement (voir `.env.example`) : `MAIL_TO`, `MAIL_FROM` et **soit** `SMTP_HOST/PORT/USER/PASS`, **soit** `RESEND_API_KEY`. Optionnel : `WA_TOKEN`, `WA_PHONE_ID`, `WA_TO` (WhatsApp Cloud API) et `WA_FALLBACK` (numéro WhatsApp France en digits, ex. `33612345678`).
+3. Exposer le port interne `3000` et brancher le domaine.
+
+Comportement du formulaire :
+
+- **Par email** : la demande est envoyée sur `MAIL_TO` (SMTP ou Resend).
+- **Envoyer sur WhatsApp** : la demande arrive aussi par email, et le chat WhatsApp prérempli s'ouvre côté visiteur (aucune config requise). Si l'API Cloud de Meta est configurée, l'équipe reçoit en plus un message WhatsApp.
+- **Sans configuration email** : l'API répond une erreur claire et le site retombe sur les liens directs (`mailto:` / `wa.me`) comme avant — rien ne casse.
+
+### Hébergement statique (GitHub Pages, Hostinger, Netlify…)
+
+Le site reste déployable tel quel :
+
 - **GitHub Pages** : Settings → Pages → Source « Deploy from a branch » → `main` / `(root)`.
 - **Hostinger, OVH, Netlify, Vercel…** : envoyer le contenu du dossier tel quel (pas de build nécessaire).
+
+Sans API, le formulaire retombe automatiquement sur les liens directs WhatsApp / email.
 
 ## À faire
 

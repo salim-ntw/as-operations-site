@@ -750,6 +750,7 @@ body.cmopen{overflow:hidden}
       </div>
       <label class="cmi">Nom<input name="nom" required autocomplete="name"></label>
       <label class="cmi">Entreprise<input name="ent" autocomplete="organization"></label>
+      <label class="cmi">E-mail ou téléphone<input name="co" required autocomplete="email"></label>
       <label class="cmi">Message<textarea name="msg" rows="3" placeholder="Votre activité et ce que vous voulez améliorer"></textarea></label>
       <div class="cmsend cmi"><button class="btn" type="submit" value="wa"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3 2.5 5.8 5.5 6.5l1.3-1.3-1.8-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-1.8z" class="f"/></svg> Envoyer sur WhatsApp</button><button class="btn ghost" type="submit" value="mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg> Par email</button></div>
       <p class="cmerr" id="cmerr" role="status"></p>
@@ -1227,17 +1228,47 @@ const CONTACT = {
     if (e.key === 'Escape') close();
     if (e.key === 'Tab') { const f = [...panel.querySelectorAll('a[href],button,input,textarea')].filter(x => !x.disabled && x.offsetParent); const first = f[0], lastF = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastF.focus(); } else if (!e.shiftKey && document.activeElement === lastF) { e.preventDefault(); first.focus(); } }
   });
-  // send by WhatsApp or email (pre-filled, no server needed)
+  // Envoi : passe par l'API du conteneur (email + WhatsApp), avec repli sur les
+  // liens directs mailto / wa.me si l'API est absente ou en panne (hébergement statique).
   const f = document.getElementById('cmf'), err = document.getElementById('cmerr');
-  f.addEventListener('submit', e => {
+  f.addEventListener('submit', async e => {
     e.preventDefault();
     const how = e.submitter ? e.submitter.value : 'wa';
     const nom = f.nom.value.trim();
     if (!nom) { err.textContent = 'Indiquez au moins votre nom.'; f.nom.focus(); f.nom.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; }
+    const co = f.co.value.trim();
+    if (!co) { err.textContent = 'Indiquez votre e-mail ou téléphone.'; f.co.focus(); f.co.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; }
     err.textContent = '';
-    const body = `Bonjour AS Operations,\n\nJe suis ${nom}${f.ent.value.trim() ? ' (' + f.ent.value.trim() + ')' : ''}.\nBesoin : ${f.besoin.value}\n\n${f.msg.value.trim()}`;
-    const url = how === 'mail' ? `mailto:${CONTACT.mail}?subject=${encodeURIComponent('Projet : ' + f.besoin.value)}&body=${encodeURIComponent(body)}` : `https://wa.me/${digits(CONTACT.fr)}?text=${encodeURIComponent(body)}`;
-    window.open(url, how === 'mail' ? '_self' : '_blank', 'noopener');
+    const data = { via: how, nom, co, ent: f.ent.value.trim(), besoin: f.besoin.value, msg: f.msg.value.trim() };
+    const btns = [...f.querySelectorAll('.cmsend button')];
+    btns.forEach(b => b.disabled = true);
+    let ok = false, redirect = null, serverErr = null;
+    try {
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok) { ok = true; redirect = d.redirect || null; }
+      else serverErr = typeof d.error === 'string' ? d.error : null;
+    } catch (_) { /* API absente (hébergement statique) ou serveur injoignable */ }
+    try {
+      if (how === 'wa') {
+        // le chat WhatsApp prérempli s'ouvre toujours chez le visiteur (conversation réelle) ;
+        // « redirect » ne sert que si le serveur a défini un numéro différent (WA_FALLBACK).
+        const body = `Bonjour AS Operations,\n\nJe suis ${nom}${data.ent ? ' (' + data.ent + ')' : ''}.\nBesoin : ${data.besoin}\nContact : ${co}\n\n${data.msg}`;
+        window.open(redirect || `https://wa.me/${digits(CONTACT.fr)}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+        err.textContent = '✓ Votre WhatsApp s\'est ouvert pour l\'envoi.';
+      } else if (ok) {
+        err.textContent = '✓ Message envoyé ! Nous revenons vers vous au plus vite.';
+        f.reset();
+      } else {
+        const body = `Bonjour AS Operations,\n\nJe suis ${nom}${data.ent ? ' (' + data.ent + ')' : ''}.\nBesoin : ${data.besoin}\nContact : ${co}\n\n${data.msg}`;
+        window.open(`mailto:${CONTACT.mail}?subject=${encodeURIComponent('Projet : ' + data.besoin)}&body=${encodeURIComponent(body)}`, '_self');
+        err.textContent = serverErr ? '⚠ ' + serverErr : '✓ Votre messagerie s\'est ouverte pour l\'envoi.';
+      }
+    } catch (_) {
+      err.textContent = 'Envoi impossible pour le moment. Contactez-nous via les liens ci-dessus.';
+    } finally {
+      btns.forEach(b => b.disabled = false);
+    }
   });
 })();
 </script>
