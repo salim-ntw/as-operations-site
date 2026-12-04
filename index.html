@@ -1253,23 +1253,27 @@ const CONTACT = {
       if (r.ok) { ok = true; redirect = d.redirect || null; }
       else serverErr = typeof d.error === 'string' ? d.error : null;
     } catch (_) { /* API absente (hébergement statique) ou serveur injoignable */ }
+    // Message prérempli professionnel, identique pour WhatsApp et le repli email
+    const body = [
+      'Bonjour AS Operations,',
+      '',
+      `Je suis ${nom}${data.ent ? ', ' + data.ent : ''}. Je vous contacte pour : ${data.besoin}.`,
+      '',
+      data.msg ? `Mon besoin :\n${data.msg}` : 'Je vous détaillerai mon besoin à notre premier échange.',
+      '',
+      `Me joindre : ${co}`,
+      '',
+      'Merci et à bientôt !'
+    ].join('\n');
     try {
       if (how === 'wa') {
-        if (ok && !redirect) {
-          // le serveur a livré le message lui-même (Cloud API) : rien ne s'ouvre
-          err.textContent = '✓ Message envoyé ! Nous revenons vers vous au plus vite.';
-          f.reset();
-        } else {
-          // repli : chat WhatsApp prérempli chez le visiteur
-          const body = `Bonjour AS Operations,\n\nJe suis ${nom}${data.ent ? ' (' + data.ent + ')' : ''}.\nBesoin : ${data.besoin}\nContact : ${co}\n\n${data.msg}`;
-          window.open(redirect || `https://wa.me/${digits(CONTACT.fr)}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
-          err.textContent = '✓ Votre WhatsApp s\'est ouvert pour l\'envoi.';
-        }
+        // le chat WhatsApp prérempli s'ouvre chez le visiteur : il n'a qu'à appuyer sur Envoyer
+        window.open(`https://wa.me/${digits(CONTACT.fr)}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+        err.textContent = '✓ Votre WhatsApp s\'est ouvert : vérifiez et appuyez sur Envoyer.';
       } else if (ok) {
         err.textContent = '✓ Message envoyé ! Nous revenons vers vous au plus vite.';
         f.reset();
       } else {
-        const body = `Bonjour AS Operations,\n\nJe suis ${nom}${data.ent ? ' (' + data.ent + ')' : ''}.\nBesoin : ${data.besoin}\nContact : ${co}\n\n${data.msg}`;
         window.open(`mailto:${CONTACT.mail}?subject=${encodeURIComponent('Projet : ' + data.besoin)}&body=${encodeURIComponent(body)}`, '_self');
         err.textContent = serverErr ? '⚠ ' + serverErr : '✓ Votre messagerie s\'est ouverte pour l\'envoi.';
       }
