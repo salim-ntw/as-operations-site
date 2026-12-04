@@ -20,11 +20,15 @@ const transporter = smtpReady ? nodemailer.createTransport({
 const resendReady = !!process.env.RESEND_API_KEY;
 const MAIL_FROM = process.env.MAIL_FROM || '';
 
-// --- WhatsApp (optionnel) : Cloud API pour prévenir l'équipe ; sinon le site
-//     ouvre simplement le chat wa.me prérempli côté visiteur (WA_FALLBACK) ---
+// --- WhatsApp (optionnel) : Cloud API — envoie la demande directement à l'équipe.
+//     Business-initiés : message texte libre uniquement dans la fenêtre 24 h, sinon
+//     template approuvé (WA_TEMPLATE). Sans config, le site ouvre le chat wa.me
+//     prérempli côté visiteur (WA_FALLBACK) ---
 const WA_TOKEN = process.env.WA_TOKEN || '';
 const WA_PHONE_ID = process.env.WA_PHONE_ID || '';
 const WA_TO = (process.env.WA_TO || '').replace(/\D/g, '');
+const WA_TEMPLATE = process.env.WA_TEMPLATE || '';
+const WA_LANG = process.env.WA_LANG || 'fr';
 const WA_API = process.env.WA_API_VERSION || 'v22.0';
 const WA_FALLBACK = (process.env.WA_FALLBACK || '').replace(/\D/g, '');
 let lastContact = '';
@@ -89,13 +93,26 @@ async function sendMail(subject, text) {
   await transporter.sendMail({ from: MAIL_FROM, to: MAIL_TO, replyTo: lastContact, subject, text });
 }
 
-async function sendWhatsApp(text) {
-  const r = await fetch(`https://graph.facebook.com/${WA_API}/${WA_PHONE_ID}/messages`, {
+function sendWhatsApp(templateParams) {
+  const body = WA_TEMPLATE && templateParams
+    ? {
+        messaging_product: 'whatsapp',
+        to: WA_TO,
+        type: 'template',
+        template: {
+          name: WA_TEMPLATE,
+          language: { code: WA_LANG },
+          components: [{ type: 'body', parameters: templateParams.map(text => ({ type: 'text', text: text || '—' })) }]
+        }
+      }
+    : { messaging_product: 'whatsapp', to: WA_TO, type: 'text', text: { body: templateParams.join('\n') } };
+  return fetch(`https://graph.facebook.com/${WA_API}/${WA_PHONE_ID}/messages`, {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${WA_TOKEN}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messaging_product: 'whatsapp', to: WA_TO, type: 'text', text: { body: text } })
+    body: JSON.stringify(body)
+  }).then(async r => {
+    if (!r.ok) throw new Error(`whatsapp ${r.status}: ${await r.text()}`);
   });
-  if (!r.ok) throw new Error(`whatsapp ${r.status}: ${await r.text()}`);
 }
 
 async function handleContact(req, res) {
@@ -132,7 +149,10 @@ async function handleContact(req, res) {
 
   if (via === 'wa') {
     if (WA_TOKEN && WA_PHONE_ID && WA_TO) {
-      try { await sendWhatsApp(waText); waOk = true; }
+      // Template approuvé si configuré (envoi toujours possible), sinon message texte
+      // (fonctionne si le destinataire a écrit au numéro dans les 24 dernières heures).
+      const params = WA_TEMPLATE ? [nom, ent, besoin, co, msg] : null;
+      try { await sendWhatsApp(params); waOk = true; }
       catch (e) { console.error('whatsapp:', e.message); }
     }
   }
@@ -147,7 +167,7 @@ async function handleContact(req, res) {
     return sendJson(res, 503, { error: 'Envoi impossible pour le moment. Réessayez, ou contactez-nous directement.' });
   }
 
-  sendJson(res, 200, { ok: true, redirect });
+  sendJson(res, 200, { ok: true, redirect, sent: waOk });
 }
 
 http.createServer(async (req, res) => {
