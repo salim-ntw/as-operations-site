@@ -12,6 +12,7 @@ COPY index.html lap3d.js ./
 COPY hero-1080.mp4 hero-720.mp4 poster.jpg ./
 COPY v-apps.mp4 v-apps.jpg v-erp.mp4 v-erp.jpg v-ia.mp4 v-ia.jpg v-pay.mp4 v-pay.jpg ./
 COPY logo-as-mark.png logo-aso.png ./
+COPY work-*.jpg ./
 COPY brand ./brand
 
 # Précompresse le HTML et le JS 3D : sirv sert ces .gz nativement (gzip: true)
