@@ -34,7 +34,7 @@ Tous les contacts (téléphones France et Algérie, email, Instagram, TikTok, Li
 const CONTACT = {
   fr: '+33 7 49 84 74 10',
   dz: '+213 6 55 73 93 26',
-  mail: 'as.operations.contact@gmail.com',
+  mail: 'ahcenesahki@as-operation.com',
   instagram: 'asoperations',
   tiktok: 'asoperations',
   linkedin: 'company/asoperations'
