@@ -43,6 +43,15 @@ const CONTACT = {
 
 Le footer, la fenêtre « Parlons projet » et les liens WhatsApp se mettent à jour automatiquement.
 
+## Bilingue EN / FR
+
+Le site est **en anglais par défaut**. Un bouton « FR / EN » dans la barre de navigation bascule EN ⇄ FR (et réciproquement).
+
+- Tous les textes (page, démo ERP, méthode, formulaire, message prérempli WhatsApp) vivent dans le dictionnaire `STR` en haut du `<script>` de `index.html` : chaque clé a une entrée `en:` et une entrée `fr:`.
+- Le texte repéré en HTML via `data-i18n="clé"` (texte simple), `data-i18n-html="clé"` (contient du balisage) et `data-i18n-attr="attribut:clé"` (aria-label, placeholder…).
+- Le choix est mémorisé dans `localStorage` (`as-lang`), appliqué dès l'ouverture de la page ; sans choix, c'est l'anglais.
+- Les emails envoyés par `/api/contact` restent en français côté serveur (`server.js`), quel que soit le choix du visiteur.
+
 ## Modifier la scène 3D
 
 ```bash

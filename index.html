@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -40,6 +40,9 @@ nav.solid .logo img{height:clamp(30px,2.5vw,36px)}
 .btn:hover{transform:translateY(-1px);background:#dbeafe}
 .btn.ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px)}
 .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.lang{height:46px;padding:0 16px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:600 13px Inter,sans-serif;letter-spacing:.1em;cursor:pointer;backdrop-filter:blur(10px);transition:background .4s}
+.lang:hover{background:rgba(255,255,255,.14)}
+.lang:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .hero{position:relative;min-height:max(640px,100svh);display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:120px max(5vw,18px) 150px;isolation:isolate}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
@@ -578,10 +581,11 @@ div.wwin .wcta{display:none}
 <body>
 <div class="prog" id="prog"></div><div class="glow" id="glow"></div>
 <nav>
-  <a class="logo" href="#top" aria-label="AS Operations, accueil"><span class="lmark"><img src="logo-as-mark.png" alt=""></span><span class="lsep"></span><span class="lword">Operations</span></a>
+  <a class="logo" href="#top" data-i18n-attr="aria-label:nav.aria" aria-label="AS Operations, home"><span class="lmark"><img src="logo-as-mark.png" alt=""></span><span class="lsep"></span><span class="lword">Operations</span></a>
   <div class="links">
-    <a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#industrie">ERP &amp; CRM</a><a href="#methode">Méthode</a>
-    <a class="btn ghost" href="#contact" data-open-contact>Parlons projet</a>
+    <a href="#services" data-i18n="nav.services">Services</a><a href="#realisations" data-i18n="nav.projects">Projects</a><a href="#industrie" data-i18n="nav.erp">ERP &amp; CRM</a><a href="#methode" data-i18n="nav.method">Method</a>
+    <a class="btn ghost" href="#contact" data-open-contact data-i18n="nav.cta">Start a project</a>
+    <button class="lang" id="lang" type="button" aria-label="Switch to French">FR</button>
   </div>
 </nav>
 
@@ -590,50 +594,50 @@ div.wwin .wcta{display:none}
   <video id="bgv" muted loop playsinline preload="auto" poster="poster.jpg" aria-hidden="true"></video>
   <div class="shade" aria-hidden="true"></div>
   <div class="hero-in">
-    <h1 class="ws" id="h1">Nous construisons les systèmes qui font avancer votre entreprise</h1>
-    <p class="sline fadein" style="animation-delay:.7s" aria-live="polite"><span id="sl">Logiciels &amp; applications sur mesure</span></p>
-    <p class="lead fadein" style="animation-delay:.9s">Sites web, applications, fidélité digitale, ERP, CRM et intelligence artificielle, conçus sur mesure et reliés dans un seul écosystème.</p>
-    <div class="cta fadein" style="animation-delay:1.1s"><a class="btn" href="#contact" data-open-contact>Demander une démo</a><a class="btn ghost" href="#services">Découvrir nos services</a></div>
+    <h1 class="ws" id="h1" data-i18n="hero.h1">We build the systems that move your business forward</h1>
+    <p class="sline fadein" style="animation-delay:.7s" aria-live="polite"><span id="sl" data-i18n="hero.sline">Custom software &amp; applications</span></p>
+    <p class="lead fadein" style="animation-delay:.9s" data-i18n="hero.lead">Websites, apps, digital loyalty, ERP, CRM and artificial intelligence, designed around your way of working and connected into one ecosystem.</p>
+    <div class="cta fadein" style="animation-delay:1.1s"><a class="btn" href="#contact" data-open-contact data-i18n="hero.demo">Book a demo</a><a class="btn ghost" href="#services" data-i18n="hero.explore">Explore our services</a></div>
   </div>
   <div class="scenes" id="scenes"></div>
 </header>
 
-<section class="story" id="story" aria-label="Avant et après AS Operations">
+<section class="story" id="story" data-i18n-attr="aria-label:story.aria" aria-label="Before and after AS Operations">
   <div class="pin" id="pin">
     <div class="chaos" id="chaos">
-      <p class="kick">Aujourd'hui, dans beaucoup d'entreprises…</p>
+      <p class="kick" data-i18n="story.kick">Today, in many businesses…</p>
       <ul style="list-style:none;margin:0;padding:0" id="chaosList"></ul>
     </div>
     <div class="final" id="final">
-      <h2>Demain, <em>un seul système.</em></h2>
-      <p>Vos ventes, vos stocks, vos clients et vos équipes réunis dans un outil conçu pour vous.</p>
+      <h2 data-i18n-html="story.final">Tomorrow, <em>one single system.</em></h2>
+      <p data-i18n="story.finalP">Your sales, your stock, your customers and your teams, together in one tool built for you.</p>
     </div>
   </div>
 </section>
 
-<div class="feed" aria-label="Exemple d'activité dans un système AS Operations">
-  <small>Exemple d'activité</small>
+<div class="feed" data-i18n-attr="aria-label:feed.aria" aria-label="Sample activity in an AS Operations system">
+  <small data-i18n="feed.label">Sample activity</small>
   <div class="ftrack"><div class="frow" id="frow"></div></div>
 </div>
 
 <section class="band svc" id="services">
   <div class="wrap">
     <div class="head">
-      <h2 class="reveal ws">Ce que nous construisons</h2>
-      <p class="lead reveal">Du commerce de quartier à la grande entreprise, chaque outil est conçu pour votre façon de travailler.</p>
+      <h2 class="reveal ws" data-i18n="svc.head">What we build</h2>
+      <p class="lead reveal" data-i18n="svc.lead">From the corner shop to the large company, every tool is designed for your way of working.</p>
     </div>
     <ol class="slist" id="slist">
-      <li class="srow" data-i="0"><span class="sn">01</span><div class="sbody"><h3 class="st"><span>Sites &amp; applications</span></h3>
-        <div class="sd"><div class="sdi"><p>Des sites rapides et élégants, des applications mobiles pensées pour vos clients.</p><div class="tags"><span>Sites vitrines</span><span>E-commerce</span><span>Applis mobiles</span></div></div></div></div>
+      <li class="srow" data-i="0"><span class="sn">01</span><div class="sbody"><h3 class="st"><span data-i18n="svc.t1">Sites &amp; apps</span></h3>
+        <div class="sd"><div class="sdi"><p data-i18n="svc.d1">Fast, elegant websites and mobile apps designed around your customers.</p><div class="tags"><span data-i18n="svc.t1a">Showcase sites</span><span data-i18n="svc.t1b">E-commerce</span><span data-i18n="svc.t1c">Mobile apps</span></div></div></div></div>
         <div class="smv"><video muted loop playsinline preload="none" poster="v-apps.jpg" data-src="v-apps.mp4"></video></div><span class="sa">↗</span></li>
-      <li class="srow" data-i="1"><span class="sn">02</span><div class="sbody"><h3 class="st"><span>Fidélité &amp; paiement</span></h3>
-        <div class="sd"><div class="sdi"><p>Cartes de fidélité dans le téléphone, commande et paiement à table par QR code.</p><div class="tags"><span>Fidélité</span><span>QR code</span><span>Paiement</span></div></div></div></div>
+      <li class="srow" data-i="1"><span class="sn">02</span><div class="sbody"><h3 class="st"><span data-i18n="svc.t2">Loyalty &amp; payment</span></h3>
+        <div class="sd"><div class="sdi"><p data-i18n="svc.d2">Loyalty cards in the customer’s phone; ordering and payment at the table by QR code.</p><div class="tags"><span data-i18n="svc.t2a">Loyalty</span><span data-i18n="svc.t2b">QR code</span><span data-i18n="svc.t2c">Payment</span></div></div></div></div>
         <div class="smv"><video muted loop playsinline preload="none" poster="v-pay.jpg" data-src="v-pay.mp4"></video></div><span class="sa">↗</span></li>
-      <li class="srow" data-i="2"><span class="sn">03</span><div class="sbody"><h3 class="st"><span>IA &amp; automatisation</span></h3>
-        <div class="sd"><div class="sdi"><p>Assistants qui répondent à vos clients jour et nuit, tâches répétitives automatisées, données hébergées en sécurité.</p><div class="tags"><span>Assistants IA</span><span>Automatisations</span><span>Cloud</span></div></div></div></div>
+      <li class="srow" data-i="2"><span class="sn">03</span><div class="sbody"><h3 class="st"><span data-i18n="svc.t3">AI &amp; automation</span></h3>
+        <div class="sd"><div class="sdi"><p data-i18n="svc.d3">Assistants that answer your customers day and night, repetitive tasks automated, data hosted securely.</p><div class="tags"><span data-i18n="svc.t3a">AI assistants</span><span data-i18n="svc.t3b">Automations</span><span data-i18n="svc.t3c">Cloud</span></div></div></div></div>
         <div class="smv"><video muted loop playsinline preload="none" poster="v-ia.jpg" data-src="v-ia.mp4"></video></div><span class="sa">↗</span></li>
-      <li class="srow" data-i="3"><span class="sn">04</span><div class="sbody"><h3 class="st"><span>ERP &amp; CRM</span></h3>
-        <div class="sd"><div class="sdi"><p>Stocks, production, achats, clients et facturation réunis dans un même outil, en temps réel.</p><div class="tags"><span>Stocks</span><span>Production</span><span>CRM</span><span>Facturation</span></div></div></div></div>
+      <li class="srow" data-i="3"><span class="sn">04</span><div class="sbody"><h3 class="st"><span data-i18n="svc.t4">ERP &amp; CRM</span></h3>
+        <div class="sd"><div class="sdi"><p data-i18n="svc.d4">Stock, production, purchasing, customers and invoicing in one tool, in real time.</p><div class="tags"><span data-i18n="svc.t4a">Stock</span><span data-i18n="svc.t4b">Production</span><span data-i18n="svc.t4c">CRM</span><span data-i18n="svc.t4d">Invoicing</span></div></div></div></div>
         <div class="smv"><video muted loop playsinline preload="none" poster="v-erp.jpg" data-src="v-erp.mp4"></video></div><span class="sa">↗</span></li>
     </ol>
   </div>
@@ -642,44 +646,44 @@ div.wwin .wcta{display:none}
     <video muted loop playsinline preload="none" poster="v-pay.jpg" data-src="v-pay.mp4"></video>
     <video muted loop playsinline preload="none" poster="v-ia.jpg" data-src="v-ia.mp4"></video>
     <video muted loop playsinline preload="none" poster="v-erp.jpg" data-src="v-erp.mp4"></video>
-    <b class="slab" id="slab">01 — Sites &amp; applications</b>
+    <b class="slab" id="slab" data-i18n="svc.slab">01 — Sites &amp; apps</b>
   </div></div>
 </section>
 
 <section class="band works" id="realisations">
   <div class="wrap">
     <div class="head">
-      <h2 class="reveal ws">Des projets en ligne, utilisés pour de vrai</h2>
-      <p class="lead reveal">Plateformes, sites clients et outils que nous avons conçus et développés de A à Z.</p>
+      <h2 class="reveal ws" data-i18n="work.head">Projects online, used for real</h2>
+      <p class="lead reveal" data-i18n="work.lead">Platforms, client sites and tools we designed and built from A to Z.</p>
     </div>
     <div class="wgrid">
       <article class="wk" style="--d:0.0s">
-        <a class="wwin" href="https://quizzone.fr" target="_blank" rel="noopener" aria-label="QuiZone — ouvrir le site">
-          <div class="wbar"><i></i><i></i><i></i><span class="wurl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>quizzone.fr</span><em class="wst live">En ligne</em></div>
-          <div class="wshot"><img src="work-quizone.jpg" alt="Capture du site QuiZone" loading="lazy" width="1200" height="749"><span class="wcta">Visiter le site <b>↗</b></span></div>
+        <a class="wwin" href="https://quizzone.fr" target="_blank" rel="noopener" data-i18n-attr="aria-label:work.aria1" aria-label="QuiZone — open the site">
+          <div class="wbar"><i></i><i></i><i></i><span class="wurl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>quizzone.fr</span><em class="wst live" data-i18n="work.live">Live</em></div>
+          <div class="wshot"><img src="work-quizone.jpg" alt="QuiZone website screenshot" loading="lazy" width="1200" height="749"><span class="wcta" data-i18n-html="work.visit">Visit website <b>↗</b></span></div>
         </a>
-        <div class="wtx"><small>Plateforme IA · Éducation</small><h3>QuiZone</h3><p>Décrivez un sujet, l'intelligence artificielle génère le quiz. Un coach IA explique chaque réponse et les professeurs créent leurs propres classes.</p><div class="wchips"><span>IA générative</span><span>Coach IA</span><span>Espace professeurs</span></div></div>
+        <div class="wtx"><small data-i18n="work.cat1">AI platform · Education</small><h3>QuiZone</h3><p data-i18n="work.d1">Describe a topic and the AI generates the quiz. An AI coach explains every answer, and teachers create their own classes.</p><div class="wchips"><span data-i18n="work.c1a">Generative AI</span><span data-i18n="work.c1b">AI coach</span><span data-i18n="work.c1c">Teacher area</span></div></div>
       </article>
       <article class="wk" style="--d:0.12s">
-        <a class="wwin" href="https://mylocdz.com" target="_blank" rel="noopener" aria-label="MYLOC.DZ — ouvrir le site">
-          <div class="wbar"><i></i><i></i><i></i><span class="wurl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>mylocdz.com</span><em class="wst live">En ligne</em></div>
-          <div class="wshot"><img src="work-myloc.jpg" alt="Capture du site MYLOC.DZ" loading="lazy" width="1200" height="749"><span class="wcta">Visiter le site <b>↗</b></span></div>
+        <a class="wwin" href="https://mylocdz.com" target="_blank" rel="noopener" data-i18n-attr="aria-label:work.aria2" aria-label="MYLOC.DZ — open the site">
+          <div class="wbar"><i></i><i></i><i></i><span class="wurl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>mylocdz.com</span><em class="wst live" data-i18n="work.live">Live</em></div>
+          <div class="wshot"><img src="work-myloc.jpg" alt="MYLOC.DZ website screenshot" loading="lazy" width="1200" height="749"><span class="wcta" data-i18n-html="work.visit">Visit website <b>↗</b></span></div>
         </a>
-        <div class="wtx"><small>Location de voitures · Alger</small><h3>MYLOC.DZ</h3><p>Site bilingue français / arabe : catalogue de véhicules, recherche par dates et par agence, réservation sur WhatsApp et espace client.</p><div class="wchips"><span>Français / عربي</span><span>Réservation</span><span>Espace client</span></div></div>
+        <div class="wtx"><small data-i18n="work.cat2">Car rental · Algiers</small><h3>MYLOC.DZ</h3><p data-i18n="work.d2">Bilingual French/Arabic site: vehicle catalogue, search by dates and agency, WhatsApp booking and a client area.</p><div class="wchips"><span data-i18n="work.c2a">French / عربي</span><span data-i18n="work.c2b">Booking</span><span data-i18n="work.c2c">Client area</span></div></div>
       </article>
       <article class="wk" style="--d:0s">
-        <a class="wwin" href="https://inteltradebyca.com" target="_blank" rel="noopener" aria-label="Intel Trade by CA — ouvrir le site">
-          <div class="wbar"><i></i><i></i><i></i><span class="wurl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>inteltradebyca.com</span><em class="wst live">En ligne</em></div>
-          <div class="wshot"><img src="work-inteltrade.jpg" alt="Capture du site Intel Trade by CA" loading="lazy" width="1200" height="749"><span class="wcta">Visiter le site <b>↗</b></span></div>
+        <a class="wwin" href="https://inteltradebyca.com" target="_blank" rel="noopener" data-i18n-attr="aria-label:work.aria3" aria-label="Intel Trade by CA — open the site">
+          <div class="wbar"><i></i><i></i><i></i><span class="wurl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>inteltradebyca.com</span><em class="wst live" data-i18n="work.live">Live</em></div>
+          <div class="wshot"><img src="work-inteltrade.jpg" alt="Intel Trade by CA website screenshot" loading="lazy" width="1200" height="749"><span class="wcta" data-i18n-html="work.visit">Visit website <b>↗</b></span></div>
         </a>
-        <div class="wtx"><small>Site client · Conseil &amp; audit sécurité</small><h3>Intel Trade by CA</h3><p>Site trilingue (français, anglais, néerlandais) pour une société de conseil et d'audit en sécurité : huit domaines de solutions, usages de l'IA, FAQ et demande d'audit en ligne.</p><div class="wchips"><span>3 langues</span><span>Demande d'audit</span><span>Hébergement &amp; suivi</span></div></div>
+        <div class="wtx"><small data-i18n="work.cat3">Client site · Security consulting &amp; audit</small><h3>Intel Trade by CA</h3><p data-i18n="work.d3">Trilingual site (French, English, Dutch) for a security consulting and audit firm: eight solution areas, AI use cases, FAQ and online audit requests.</p><div class="wchips"><span data-i18n="work.c3a">3 languages</span><span data-i18n="work.c3b">Audit request</span><span data-i18n="work.c3c">Hosting &amp; support</span></div></div>
       </article>
       <article class="wk" style="--d:0.12s">
-        <a class="wwin" href="https://studenthub.cloud" target="_blank" rel="noopener" aria-label="StudentHub — ouvrir le site">
-          <div class="wbar"><i></i><i></i><i></i><span class="wurl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>studenthub.cloud</span><em class="wst live">En ligne</em></div>
-          <div class="wshot"><img src="work-studenthub.jpg" alt="Capture du site StudentHub" loading="lazy" width="1200" height="749"><span class="wcta">Visiter le site <b>↗</b></span></div>
+        <a class="wwin" href="https://studenthub.cloud" target="_blank" rel="noopener" data-i18n-attr="aria-label:work.aria4" aria-label="StudentHub — open the site">
+          <div class="wbar"><i></i><i></i><i></i><span class="wurl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>studenthub.cloud</span><em class="wst live" data-i18n="work.live">Live</em></div>
+          <div class="wshot"><img src="work-studenthub.jpg" alt="StudentHub website screenshot" loading="lazy" width="1200" height="749"><span class="wcta" data-i18n-html="work.visit">Visit website <b>↗</b></span></div>
         </a>
-        <div class="wtx"><small>Plateforme étudiante</small><h3>StudentHub</h3><p>Communauté d'entraide entre étudiants : soutien sur les cours, partage de ressources et espace réservé aux étudiants vérifiés.</p><div class="wchips"><span>Communauté</span><span>Partage de ressources</span><span>Français / anglais</span></div></div>
+        <div class="wtx"><small data-i18n="work.cat4">Student platform</small><h3>StudentHub</h3><p data-i18n="work.d4">A community where students help each other: coursework support, resource sharing and a space for verified students.</p><div class="wchips"><span data-i18n="work.c4a">Community</span><span data-i18n="work.c4b">Resource sharing</span><span data-i18n="work.c4c">French / English</span></div></div>
       </article>
     </div>
   </div>
@@ -688,28 +692,28 @@ div.wwin .wcta{display:none}
 <section class="lapsec" id="industrie">
   <div class="lpin">
     <div class="lhead">
-      <h2 class="ws reveal">Un seul système pour piloter toute votre activité</h2>
-      <p class="lead reveal">Ventes, stocks, clients, factures et fidélité, reliés entre eux. Essayez-le : cliquez sur <b>Vendre</b>.</p>
+      <h2 class="ws reveal" data-i18n="ind.head">One system to run your whole business</h2>
+      <p class="lead reveal" data-i18n-html="ind.lead">Sales, stock, customers, invoices and loyalty, all connected. Try it: click <b>Sell</b>.</p>
     </div>
     <div class="lstage">
       <div class="l3" id="l3"></div>
-      <div class="mods"><div class="mod" data-m="m-stock" style="--i:0"><small>Stocks</small><b id="m-stock">312 articles</b></div><div class="mod" data-m="m-sale" style="--i:1"><small>Ventes</small><b id="m-sale">CA 1 240 €</b></div><div class="mod" data-m="m-cli" style="--i:2"><small>Clients</small><b id="m-cli">86 clients</b></div><div class="mod" data-m="m-inv" style="--i:3"><small>Factures</small><b id="m-inv">F-2026-118</b></div><div class="mod" data-m="m-fid" style="--i:4"><small>Fidélité</small><b id="m-fid">24 cartes actives</b></div><div class="mod" data-m="m-dash" style="--i:5"><small>Tableaux de bord</small><b id="m-dash">À jour</b></div></div>
+      <div class="mods"><div class="mod" data-m="m-stock" style="--i:0"><small data-i18n="ind.m1">Stock</small><b id="m-stock">312 items</b></div><div class="mod" data-m="m-sale" style="--i:1"><small data-i18n="ind.m2">Sales</small><b id="m-sale">€1,240</b></div><div class="mod" data-m="m-cli" style="--i:2"><small data-i18n="ind.m3">Customers</small><b id="m-cli">86 customers</b></div><div class="mod" data-m="m-inv" style="--i:3"><small data-i18n="ind.m4">Invoices</small><b id="m-inv">F-2026-118</b></div><div class="mod" data-m="m-fid" style="--i:4"><small data-i18n="ind.m5">Loyalty</small><b id="m-fid">24 active cards</b></div><div class="mod" data-m="m-dash" style="--i:5"><small data-i18n="ind.m6">Dashboards</small><b id="m-dash">Up to date</b></div></div>
       <div class="lap"><div class="dev" id="dev">
         <div class="lid">
           <div class="le t"></div><div class="le l"></div><div class="le r"></div><div class="lback"><img src="logo-aso.png" alt=""></div>
           <div class="lfront"><span class="notch"></span><div class="scr" id="scr"><div class="app" id="app">
-            <div class="abar"><i></i><i></i><i></i><span>AS Operations · Boutique démo</span><em>En direct</em></div>
+            <div class="abar"><i></i><i></i><i></i><span data-i18n="ind.title">AS Operations · Demo store</span><em data-i18n="ind.live">Live</em></div>
             <div class="abody">
               <aside class="anav">
-                <span data-m="m-dash" class="on">Tableau de bord</span><span data-m="m-stock">Stocks</span><span data-m="m-sale">Ventes</span><span data-m="m-cli">Clients</span><span data-m="m-inv">Factures</span><span data-m="m-fid">Fidélité</span>
+                <span data-m="m-dash" class="on" data-i18n="ind.d1">Dashboard</span><span data-m="m-stock" data-i18n="ind.d2">Stock</span><span data-m="m-sale" data-i18n="ind.d3">Sales</span><span data-m="m-cli" data-i18n="ind.d4">Customers</span><span data-m="m-inv" data-i18n="ind.d5">Invoices</span><span data-m="m-fid" data-i18n="ind.d6">Loyalty</span>
               </aside>
               <div class="amain">
-                <div class="akpi"><div><small>CA du jour</small><b id="kCa">1 240 €</b></div><div><small>Commandes</small><b id="kCmd">38</b></div><div><small>Clients</small><b id="kCli">86</b></div><div class="spk"><small>Ventes · 12 h</small><svg id="spark" viewBox="0 0 160 40" preserveAspectRatio="none"><path id="sparkp" d=""/></svg></div></div>
+                <div class="akpi"><div><small data-i18n="ind.k1">Today's revenue</small><b id="kCa">€1,240</b></div><div><small data-i18n="ind.k2">Orders</small><b id="kCmd">38</b></div><div><small data-i18n="ind.k3">Customers</small><b id="kCli">86</b></div><div class="spk"><small data-i18n="ind.k4">Sales · 12 h</small><svg id="spark" viewBox="0 0 160 40" preserveAspectRatio="none"><path id="sparkp" d=""/></svg></div></div>
                 <div class="agrid">
-                  <div class="apanel"><h4>Stock</h4><div id="prods"></div></div>
-                  <div class="apanel"><h4>Activité</h4><ol class="alog" id="alog"></ol></div>
+                  <div class="apanel"><h4 data-i18n="ind.p1">Stock</h4><div id="prods"></div></div>
+                  <div class="apanel"><h4 data-i18n="ind.p2">Activity</h4><ol class="alog" id="alog"></ol></div>
                 </div>
-                <div class="aact"><button type="button" class="abtn pri" data-a="sell">Vendre</button><button type="button" class="abtn" data-a="deliv">Livraison reçue</button><button type="button" class="abtn" data-a="cli">Nouveau client</button><span class="ahint" id="ahint">← Essayez</span></div>
+                <div class="aact"><button type="button" class="abtn pri" data-a="sell" data-i18n="ind.b1">Sell</button><button type="button" class="abtn" data-a="deliv" data-i18n="ind.b2">Delivery received</button><button type="button" class="abtn" data-a="cli" data-i18n="ind.b3">New customer</button><span class="ahint" id="ahint" data-i18n="ind.hint">← Try it</span></div>
               </div>
             </div>
           </div></div></div>
@@ -717,54 +721,54 @@ div.wwin .wcta{display:none}
         <div class="base"><div class="spkr l"></div><svg class="kbs" viewBox="-14 -14 1028 431" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2e33"/><stop offset="1" stop-color="#16171a"/></linearGradient></defs><rect x="-14" y="-14" width="1028" height="431" rx="14" fill="#8e939a" opacity=".55"/><g fill="url(#kg)" stroke="rgba(255,255,255,.07)" stroke-width="1.2"><rect x="0.0" y="0.0" width="63.1" height="38.0" rx="7"/><rect x="72.1" y="0.0" width="63.1" height="38.0" rx="7"/><rect x="144.1" y="0.0" width="63.1" height="38.0" rx="7"/><rect x="216.2" y="0.0" width="63.1" height="38.0" rx="7"/><rect x="288.3" y="0.0" width="63.1" height="38.0" rx="7"/><rect x="360.4" y="0.0" width="63.1" height="38.0" rx="7"/><rect x="432.4" y="0.0" width="63.1" height="38.0" rx="7"/><rect x="504.5" y="0.0" width="63.1" height="38.0" rx="7"/><rect x="576.6" y="0.0" width="63.1" height="38.0" rx="7"/><rect x="648.6" y="0.0" width="63.1" height="38.0" rx="7"/><rect x="720.7" y="0.0" width="63.1" height="38.0" rx="7"/><rect x="792.8" y="0.0" width="63.1" height="38.0" rx="7"/><rect x="864.9" y="0.0" width="63.1" height="38.0" rx="7"/><rect x="936.9" y="0.0" width="63.1" height="38.0" rx="7"/><rect x="0.0" y="47.0" width="60.9" height="64.0" rx="7"/><rect x="69.9" y="47.0" width="60.9" height="64.0" rx="7"/><rect x="139.8" y="47.0" width="60.9" height="64.0" rx="7"/><rect x="209.7" y="47.0" width="60.9" height="64.0" rx="7"/><rect x="279.6" y="47.0" width="60.9" height="64.0" rx="7"/><rect x="349.5" y="47.0" width="60.9" height="64.0" rx="7"/><rect x="419.4" y="47.0" width="60.9" height="64.0" rx="7"/><rect x="489.3" y="47.0" width="60.9" height="64.0" rx="7"/><rect x="559.2" y="47.0" width="60.9" height="64.0" rx="7"/><rect x="629.1" y="47.0" width="60.9" height="64.0" rx="7"/><rect x="699.0" y="47.0" width="60.9" height="64.0" rx="7"/><rect x="768.9" y="47.0" width="60.9" height="64.0" rx="7"/><rect x="838.8" y="47.0" width="60.9" height="64.0" rx="7"/><rect x="908.7" y="47.0" width="91.3" height="64.0" rx="7"/><rect x="0.0" y="120.0" width="91.3" height="64.0" rx="7"/><rect x="100.3" y="120.0" width="60.9" height="64.0" rx="7"/><rect x="170.2" y="120.0" width="60.9" height="64.0" rx="7"/><rect x="240.1" y="120.0" width="60.9" height="64.0" rx="7"/><rect x="310.0" y="120.0" width="60.9" height="64.0" rx="7"/><rect x="379.9" y="120.0" width="60.9" height="64.0" rx="7"/><rect x="449.8" y="120.0" width="60.9" height="64.0" rx="7"/><rect x="519.7" y="120.0" width="60.9" height="64.0" rx="7"/><rect x="589.6" y="120.0" width="60.9" height="64.0" rx="7"/><rect x="659.5" y="120.0" width="60.9" height="64.0" rx="7"/><rect x="729.4" y="120.0" width="60.9" height="64.0" rx="7"/><rect x="799.3" y="120.0" width="60.9" height="64.0" rx="7"/><rect x="869.2" y="120.0" width="60.9" height="64.0" rx="7"/><rect x="939.1" y="120.0" width="60.9" height="64.0" rx="7"/><rect x="0.0" y="193.0" width="110.7" height="64.0" rx="7"/><rect x="119.7" y="193.0" width="61.5" height="64.0" rx="7"/><rect x="190.2" y="193.0" width="61.5" height="64.0" rx="7"/><rect x="260.8" y="193.0" width="61.5" height="64.0" rx="7"/><rect x="331.3" y="193.0" width="61.5" height="64.0" rx="7"/><rect x="401.8" y="193.0" width="61.5" height="64.0" rx="7"/><rect x="472.3" y="193.0" width="61.5" height="64.0" rx="7"/><rect x="542.8" y="193.0" width="61.5" height="64.0" rx="7"/><rect x="613.4" y="193.0" width="61.5" height="64.0" rx="7"/><rect x="683.9" y="193.0" width="61.5" height="64.0" rx="7"/><rect x="754.4" y="193.0" width="61.5" height="64.0" rx="7"/><rect x="824.9" y="193.0" width="61.5" height="64.0" rx="7"/><rect x="895.4" y="193.0" width="104.6" height="64.0" rx="7"/><rect x="0.0" y="266.0" width="142.9" height="64.0" rx="7"/><rect x="151.9" y="266.0" width="62.1" height="64.0" rx="7"/><rect x="223.1" y="266.0" width="62.1" height="64.0" rx="7"/><rect x="294.2" y="266.0" width="62.1" height="64.0" rx="7"/><rect x="365.3" y="266.0" width="62.1" height="64.0" rx="7"/><rect x="436.5" y="266.0" width="62.1" height="64.0" rx="7"/><rect x="507.6" y="266.0" width="62.1" height="64.0" rx="7"/><rect x="578.7" y="266.0" width="62.1" height="64.0" rx="7"/><rect x="649.9" y="266.0" width="62.1" height="64.0" rx="7"/><rect x="721.0" y="266.0" width="62.1" height="64.0" rx="7"/><rect x="792.2" y="266.0" width="62.1" height="64.0" rx="7"/><rect x="863.3" y="266.0" width="136.7" height="64.0" rx="7"/><rect x="0.0" y="339.0" width="62.3" height="64.0" rx="7"/><rect x="71.3" y="339.0" width="62.3" height="64.0" rx="7"/><rect x="142.6" y="339.0" width="62.3" height="64.0" rx="7"/><rect x="213.9" y="339.0" width="77.9" height="64.0" rx="7"/><rect x="300.8" y="339.0" width="327.1" height="64.0" rx="7"/><rect x="636.9" y="339.0" width="77.9" height="64.0" rx="7"/><rect x="723.8" y="339.0" width="62.3" height="64.0" rx="7"/><rect x="795.1" y="372.0" width="62.3" height="31.0" rx="7"/><rect x="866.4" y="339.0" width="62.3" height="30.0" rx="7"/><rect x="866.4" y="372.0" width="62.3" height="31.0" rx="7"/><rect x="937.7" y="372.0" width="62.3" height="31.0" rx="7"/></g></svg><div class="spkr r"></div><div class="tp"></div><div class="lip"></div><div class="kglow"></div><div class="be l"></div><div class="be r"></div><div class="be f"></div></div>
       </div></div>
     </div>
-    <p class="lnote">Démonstration interactive avec des données d'exemple.</p>
+    <p class="lnote" data-i18n="ind.note">Interactive demo with sample data.</p>
   </div>
 </section>
 
 <section class="meth" id="methode">
   <div class="mwrap">
     <div class="mleft">
-      <h2 class="reveal ws">Une méthode simple et transparente</h2>
-      <p class="lead reveal" style="margin-top:14px">Quatre étapes, et vous savez toujours où en est votre projet.</p>
+      <h2 class="reveal ws" data-i18n="meth.head">A simple, transparent method</h2>
+      <p class="lead reveal" style="margin-top:14px" data-i18n="meth.lead">Four steps, and you always know where your project stands.</p>
       <ol class="msteps" id="msteps">
-        <li data-i="0"><span>01</span><div><h3>Écoute</h3><p>Nous venons sur le terrain comprendre votre activité et repérer ce qui vous fait perdre du temps.</p></div></li>
-        <li data-i="1"><span>02</span><div><h3>Maquette</h3><p>Vous voyez et testez votre futur outil avant la moindre ligne de code définitive.</p></div></li>
-        <li data-i="2"><span>03</span><div><h3>Développement</h3><p>Livraison par étapes : chaque version est en ligne, testée par vos équipes.</p></div></li>
-        <li data-i="3"><span>04</span><div><h3>Accompagnement</h3><p>Formation, maintenance et nouvelles fonctionnalités, dans la durée.</p></div></li>
+        <li data-i="0"><span>01</span><div><h3 data-i18n="meth.s1">Listening</h3><p data-i18n="meth.s1d">We come on site to understand your business and find what is costing you time.</p></div></li>
+        <li data-i="1"><span>02</span><div><h3 data-i18n="meth.s2">Prototype</h3><p data-i18n="meth.s2d">You see and test your future tool before a single line of final code is written.</p></div></li>
+        <li data-i="2"><span>03</span><div><h3 data-i18n="meth.s3">Development</h3><p data-i18n="meth.s3d">Delivered in stages: every version goes live, tested by your own teams.</p></div></li>
+        <li data-i="3"><span>04</span><div><h3 data-i18n="meth.s4">Support</h3><p data-i18n="meth.s4d">Training, maintenance and new features, over the long term.</p></div></li>
       </ol>
     </div>
     <div class="mright"><div class="mstage" id="mstage">
       <div class="mv" data-i="0">
-        <div class="mvh"><i></i><b>Atelier de découverte</b><em>Sur place</em></div>
+        <div class="mvh"><i></i><b data-i18n="meth.v1h">Discovery workshop</b><em data-i18n="meth.v1e">On site</em></div>
         <div class="chat">
-          <p class="c">On recompte le stock à la main tous les soirs.</p>
-          <p class="a">Ça vous prend combien de temps&nbsp;?</p>
-          <p class="c">Deux heures, parfois plus. Et on se trompe souvent.</p>
-          <p class="a">Et les commandes fournisseurs&nbsp;?</p>
-          <p class="c">Sur un cahier… quand on y pense.</p>
+          <p class="c" data-i18n="meth.c1">We recount the stock by hand every evening.</p>
+          <p class="a" data-i18n="meth.c2">How much time does that take you?</p>
+          <p class="c" data-i18n="meth.c3">Two hours, sometimes more. And we often get it wrong.</p>
+          <p class="a" data-i18n="meth.c4">And supplier orders?</p>
+          <p class="c" data-i18n="meth.c5">In a notebook… when we remember.</p>
         </div>
-        <div class="insight"><small>Constat</small><b>≈ 2 h perdues chaque jour</b><span>→ inventaire et réappro à automatiser</span></div>
+        <div class="insight"><small data-i18n="meth.ins1">Finding</small><b data-i18n="meth.ins1b">≈ 2 h lost every day</b><span data-i18n="meth.ins1c">→ inventory and restocking to automate</span></div>
       </div>
       <div class="mv" data-i="1">
-        <div class="mvh"><i></i><b>Maquette interactive</b><em>v0.3</em></div>
+        <div class="mvh"><i></i><b data-i18n="meth.v2h">Interactive prototype</b><em>v0.3</em></div>
         <div class="wf">
           <div class="wfn"><i></i><i></i><i></i><i></i></div>
           <div class="wfm"><div class="wfk"><i></i><i></i><i></i></div><div class="wfc"><svg viewBox="0 0 300 80" preserveAspectRatio="none"><path d="M0 64 L40 58 L80 61 L120 44 L160 48 L200 30 L240 34 L300 14"/></svg></div><div class="wfl"><i></i><i></i><i></i></div></div>
         </div>
-        <div class="ok"><span>✓</span> Validée par le client <small>« C'est exactement ce qu'il nous faut. »</small></div>
+        <div class="ok"><span>✓</span><span data-i18n="meth.ok1">Approved by the client</span> <small data-i18n="meth.ok1q">“This is exactly what we need.”</small></div>
       </div>
       <div class="mv" data-i="2">
         <div class="mvh"><i></i><b>stocks.ts</b><em>main</em></div>
         <pre class="code" id="code"></pre>
-        <div class="rel"><span class="v"><i></i>v0.1 · Stocks</span><span class="v"><i></i>v0.2 · Alertes</span><span class="v live"><i></i>v1.0 · En ligne</span></div>
+        <div class="rel"><span class="v"><i></i><span data-i18n="meth.rel1">v0.1 · Stock</span></span><span class="v"><i></i><span data-i18n="meth.rel2">v0.2 · Alerts</span></span><span class="v live"><i></i><span data-i18n="meth.rel3">v1.0 · Live</span></span></div>
       </div>
       <div class="mv" data-i="3">
-        <div class="mvh"><i></i><b>Suivi de votre système</b><em>Ce mois-ci</em></div>
+        <div class="mvh"><i></i><b data-i18n="meth.v4h">Your system, monitored</b><em data-i18n="meth.v4e">This month</em></div>
         <div class="sup">
-          <div class="up"><small>Disponibilité</small><b>99,9 %</b><div class="upb"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="tk"><span class="tg">Demande</span><b>Ajouter un export Excel des ventes</b><em>Livré en 48 h ✓</em></div>
-          <div class="tk"><span class="tg">Formation</span><b>Prise en main pour 6 employés</b><em>Terminée ✓</em></div>
-          <div class="tk"><span class="tg">Mise à jour</span><b>Nouvelle carte de fidélité</b><em>Déployée ✓</em></div>
+          <div class="up"><small data-i18n="meth.up">Uptime</small><b>99.9%</b><div class="upb"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="tk"><span class="tg" data-i18n="meth.t1g">Request</span><b data-i18n="meth.t1">Excel export of sales</b><em data-i18n="meth.t1e">Delivered in 48 h ✓</em></div>
+          <div class="tk"><span class="tg" data-i18n="meth.t2g">Training</span><b data-i18n="meth.t2">Onboarding for 6 employees</b><em data-i18n="meth.t2e">Completed ✓</em></div>
+          <div class="tk"><span class="tg" data-i18n="meth.t3g">Update</span><b data-i18n="meth.t3">New loyalty card</b><em data-i18n="meth.t3e">Deployed ✓</em></div>
         </div>
       </div>
       <div class="mdots"><i></i><i></i><i></i><i></i></div>
@@ -774,65 +778,295 @@ div.wwin .wcta{display:none}
 
 <section class="manif" id="pourquoi">
   <div class="mfpin">
-    <p class="mfeye">Pourquoi AS Operations</p>
-    <p class="mftext" id="mftext">Pas de logiciel générique. Pas d'intermédiaire. Pas de mauvaise surprise. Un système construit pour <em>votre façon de travailler</em>, par deux fondateurs que vous connaissez <em>par leur prénom</em>.</p>
-    <p class="mfsign" id="mfsign"><span>Ahcene</span><i>&amp;</i><span>Salim</span><small>Fondateurs d'AS Operations</small></p>
+    <p class="mfeye" data-i18n="why.eye">Why AS Operations</p>
+    <p class="mftext" id="mftext" data-i18n-html="why.text">No generic software. No middleman. No bad surprises. A system built for <em>the way you work</em>, by two founders you know <em>by their first names</em>.</p>
+    <p class="mfsign" id="mfsign"><span>Ahcene</span><i>&amp;</i><span>Salim</span><small data-i18n="why.sign">Founders of AS Operations</small></p>
   </div>
 </section>
 
 <footer class="ft" id="footer">
   <div class="ftcta">
-    <p class="ftk">Un projet&nbsp;? Une idée&nbsp;?</p>
-    <h2>Parlons-en <span>aujourd'hui.</span></h2>
-    <button class="btn" type="button" data-open-contact>Parlons projet</button>
+    <p class="ftk" data-i18n="ft.k">A project? An idea?</p>
+    <h2 data-i18n-html="ft.h">Let's talk <span>today.</span></h2>
+    <button class="btn" type="button" data-open-contact data-i18n="ft.btn">Start a project</button>
   </div>
   <div class="ftgrid">
-    <div class="ftbrand"><img src="logo-aso.png" alt="AS Operations"><p>Logiciels sur mesure, ERP, CRM, fidélité et IA pour les commerces et les entreprises.</p><p class="ftzone"><span>🇫🇷 France</span><span>🇩🇿 Algérie</span></p></div>
-    <div><h4>Contact</h4>
-      <a class="ftl" data-c="tel-fr"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span><small>France</small><b data-ct="fr"></b></span></a>
-      <a class="ftl" data-c="tel-dz"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span><small>Algérie</small><b data-ct="dz"></b></span></a>
-      <a class="ftl" data-c="mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span><small>Email</small><b data-ct="mail"></b></span></a>
+    <div class="ftbrand"><img src="logo-aso.png" alt="AS Operations"><p data-i18n="ft.brand">Custom software, ERP, CRM, loyalty and AI for shops and businesses.</p><p class="ftzone"><span>🇫🇷 France</span><span data-i18n="ft.laD">🇩🇿 Algeria</span></p></div>
+    <div><h4 data-i18n="ft.contact">Contact</h4>
+      <a class="ftl" data-c="tel-fr"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span><small data-i18n="ft.laF">France</small><b data-ct="fr"></b></span></a>
+      <a class="ftl" data-c="tel-dz"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span><small data-i18n="ft.laD2">Algeria</small><b data-ct="dz"></b></span></a>
+      <a class="ftl" data-c="mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span><small data-i18n="ft.laM">Email</small><b data-ct="mail"></b></span></a>
     </div>
-    <div><h4>Navigation</h4><div class="ftnav"><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#industrie">ERP &amp; CRM</a><a href="#methode">Méthode</a><a href="#pourquoi">Pourquoi nous</a><a href="#contact" data-open-contact>Contact</a></div></div>
+    <div><h4 data-i18n="ft.nav">Navigation</h4><div class="ftnav"><a href="#services" data-i18n="ft.n1">Services</a><a href="#realisations" data-i18n="ft.n2">Projects</a><a href="#industrie" data-i18n="ft.n3">ERP &amp; CRM</a><a href="#methode" data-i18n="ft.n4">Method</a><a href="#pourquoi" data-i18n="ft.n5">Why us</a><a href="#contact" data-open-contact data-i18n="ft.n6">Contact</a></div></div>
   </div>
   <div class="ftword" aria-hidden="true">AS Operations</div>
-  <div class="ftbar"><span>© 2026 AS Operations. Tous droits réservés.</span><span class="ftlinks"><a href="#" data-soon>Mentions légales</a><a href="#" data-soon>Confidentialité</a></span><a class="fttop" href="#top" aria-label="Revenir en haut"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></div>
+  <div class="ftbar"><span data-i18n="ft.rights">© 2026 AS Operations. All rights reserved.</span><span class="ftlinks"><a href="#" data-soon data-i18n="ft.legal">Legal notice</a><a href="#" data-soon data-i18n="ft.privacy">Privacy</a></span><a class="fttop" href="#top" data-i18n-attr="aria-label:ft.top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></div>
 </footer>
 
 <div class="cm" id="cm" role="dialog" aria-modal="true" aria-labelledby="cmt" hidden>
   <div class="cmbg" data-close></div>
   <div class="cmp" id="cmp">
-    <button class="cmx" type="button" data-close aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="cmx" type="button" data-close data-i18n-attr="aria-label:cm.close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="cml">
-      <p class="cmk cmi">Contact</p>
-      <h2 id="cmt" class="cmi">Parlons de votre projet</h2>
-      <p class="cmdesc cmi">Réponse rapide, directement par les fondateurs. Choisissez le moyen qui vous arrange.</p>
+      <p class="cmk cmi" data-i18n="cm.k">Contact</p>
+      <h2 id="cmt" class="cmi" data-i18n="cm.h">Tell us about your project</h2>
+      <p class="cmdesc cmi" data-i18n="cm.desc">Fast replies, straight from the founders. Pick the channel that suits you.</p>
       <div class="cmq">
-        <a class="cmi" data-c="wa-fr"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3 2.5 5.8 5.5 6.5l1.3-1.3-1.8-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-1.8z" class="f"/></svg><span><b>WhatsApp France</b><small data-ct="fr"></small></span></a>
-        <a class="cmi" data-c="wa-dz"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3 2.5 5.8 5.5 6.5l1.3-1.3-1.8-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-1.8z" class="f"/></svg><span><b>WhatsApp Algérie</b><small data-ct="dz"></small></span></a>
+        <a class="cmi" data-c="wa-fr"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3 2.5 5.8 5.5 6.5l1.3-1.3-1.8-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-1.8z" class="f"/></svg><span><b data-i18n="cm.wFr">WhatsApp France</b><small data-ct="fr"></small></span></a>
+        <a class="cmi" data-c="wa-dz"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3 2.5 5.8 5.5 6.5l1.3-1.3-1.8-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-1.8z" class="f"/></svg><span><b data-i18n="cm.wDz">WhatsApp Algeria</b><small data-ct="dz"></small></span></a>
         <a class="cmi" data-c="mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span><b>Email</b><small data-ct="mail"></small></span></a>
         <a class="cmi" data-c="ig"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" class="f"/></svg><span><b>Instagram</b><small data-ct="handle"></small></span></a>
       </div>
     </div>
     <form class="cmf" id="cmf" novalidate>
-      <p class="cmk cmi">Ou laissez-nous un message</p>
-      <div class="cmchips cmi" role="group" aria-label="Votre besoin">
-        <label><input type="radio" name="besoin" value="Site ou application" checked><span>Site ou appli</span></label>
-        <label><input type="radio" name="besoin" value="ERP / CRM"><span>ERP / CRM</span></label>
-        <label><input type="radio" name="besoin" value="Fidélité ou QR code"><span>Fidélité / QR</span></label>
-        <label><input type="radio" name="besoin" value="IA et automatisation"><span>IA</span></label>
-        <label><input type="radio" name="besoin" value="Autre"><span>Autre</span></label>
+      <p class="cmk cmi" data-i18n="cm.legend">Or leave us a message</p>
+      <div class="cmchips cmi" role="group" data-i18n-attr="aria-label:cm.need" aria-label="Your need">
+        <label><input type="radio" name="besoin" value="Site ou application" checked><span data-i18n="cm.ch1">Site or app</span></label>
+        <label><input type="radio" name="besoin" value="ERP / CRM"><span data-i18n="cm.ch2">ERP / CRM</span></label>
+        <label><input type="radio" name="besoin" value="Fidélité ou QR code"><span data-i18n="cm.ch3">Loyalty / QR</span></label>
+        <label><input type="radio" name="besoin" value="IA et automatisation"><span data-i18n="cm.ch4">AI</span></label>
+        <label><input type="radio" name="besoin" value="Autre"><span data-i18n="cm.ch5">Other</span></label>
       </div>
-      <label class="cmi">Nom<input name="nom" required autocomplete="name"></label>
-      <label class="cmi">Entreprise<input name="ent" autocomplete="organization"></label>
-      <label class="cmi">E-mail ou téléphone<input name="co" required autocomplete="email"></label>
-      <label class="cmi">Message<textarea name="msg" rows="3" placeholder="Votre activité et ce que vous voulez améliorer"></textarea></label>
-      <div class="cmsend cmi"><button class="btn" type="submit" value="wa"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3 2.5 5.8 5.5 6.5l1.3-1.3-1.8-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-1.8z" class="f"/></svg> Envoyer sur WhatsApp</button><button class="btn ghost" type="submit" value="mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg> Par email</button></div>
+      <label class="cmi"><span data-i18n="cm.lNom">Name</span><input name="nom" required autocomplete="name"></label>
+      <label class="cmi"><span data-i18n="cm.lEnt">Company</span><input name="ent" autocomplete="organization"></label>
+      <label class="cmi"><span data-i18n="cm.lCo">Email or phone</span><input name="co" required autocomplete="email"></label>
+      <label class="cmi"><span data-i18n="cm.lMsg">Message</span><textarea name="msg" rows="3" data-i18n-attr="placeholder:cm.ph" placeholder="Your business and what you would like to improve"></textarea></label>
+      <div class="cmsend cmi"><button class="btn" type="submit" value="wa"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3 2.5 5.8 5.5 6.5l1.3-1.3-1.8-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-1.8z" class="f"/></svg><span data-i18n="cm.sendWa">Send on WhatsApp</span></button><button class="btn ghost" type="submit" value="mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span data-i18n="cm.sendMail">By email</span></button></div>
       <p class="cmerr" id="cmerr" role="status"></p>
     </form>
   </div>
 </div>
 <script>
+/* ===== i18n : EN par défaut, FR au clic ===== */
+const STR = {
+  en: {
+    'lang.aria': 'Switch to French',
+    'nav.aria': 'AS Operations, home', 'nav.services': 'Services', 'nav.projects': 'Projects', 'nav.erp': 'ERP & CRM', 'nav.method': 'Method', 'nav.cta': 'Start a project',
+    'hero.h1': 'We build the systems that move your business forward',
+    'hero.sline': 'Custom software & applications',
+    'hero.lead': 'Websites, apps, digital loyalty, ERP, CRM and artificial intelligence, designed around your way of working and connected into one ecosystem.',
+    'hero.demo': 'Book a demo', 'hero.explore': 'Explore our services',
+    'scenes.1l': 'Software & apps', 'scenes.1': 'Custom software & applications',
+    'scenes.2l': 'AI & cloud', 'scenes.2': 'Artificial intelligence & cloud',
+    'scenes.3l': 'ERP & CRM', 'scenes.3': 'Custom ERP & CRM',
+    'story.aria': 'Before and after AS Operations', 'story.kick': 'Today, in many businesses…',
+    'story.problems': ['Notebooks.', 'Excel files.', 'Sticky notes everywhere.', 'Forgotten calls.', 'Guesswork stock.'],
+    'story.final': 'Tomorrow, <em>one single system.</em>',
+    'story.finalP': 'Your sales, your stock, your customers and your teams, together in one tool built for you.',
+    'feed.aria': 'Sample activity in an AS Operations system', 'feed.label': 'Sample activity',
+    'feed.ago': '% ago',
+    'feed.events': [['Order', 'no. 4821 confirmed', '2 s'], ['Stock', 'inventory updated', '5 s'], ['AI assistant', 'booking confirmed for 4 people', '9 s'], ['Invoice', 'F-2026-118 sent to the client', '14 s'], ['Alert', '“Limited edition” below threshold, restock suggested', '21 s'], ['CRM', 'new customer added', '32 s'], ['Loyalty', '10th stamp, reward unlocked', '40 s'], ['Production', 'manufacturing order MO-219 launched', '1 min']],
+    'svc.head': 'What we build', 'svc.lead': 'From the corner shop to the large company, every tool is designed for your way of working.',
+    'svc.slab': '01 — Sites & apps',
+    'svc.t1': 'Sites & apps', 'svc.d1': 'Fast, elegant websites and mobile apps designed around your customers.', 'svc.t1a': 'Showcase sites', 'svc.t1b': 'E-commerce', 'svc.t1c': 'Mobile apps',
+    'svc.t2': 'Loyalty & payment', 'svc.d2': 'Loyalty cards in the customer’s phone; ordering and payment at the table by QR code.', 'svc.t2a': 'Loyalty', 'svc.t2b': 'QR code', 'svc.t2c': 'Payment',
+    'svc.t3': 'AI & automation', 'svc.d3': 'Assistants that answer your customers day and night, repetitive tasks automated, data hosted securely.', 'svc.t3a': 'AI assistants', 'svc.t3b': 'Automations', 'svc.t3c': 'Cloud',
+    'svc.t4': 'ERP & CRM', 'svc.d4': 'Stock, production, purchasing, customers and invoicing in one tool, in real time.', 'svc.t4a': 'Stock', 'svc.t4b': 'Production', 'svc.t4c': 'CRM', 'svc.t4d': 'Invoicing',
+    'work.head': 'Projects online, used for real', 'work.lead': 'Platforms, client sites and tools we designed and built from A to Z.',
+    'work.live': 'Live', 'work.visit': 'Visit website <b>↗</b>',
+    'work.aria1': 'QuiZone — open the site', 'work.cat1': 'AI platform · Education',
+    'work.d1': 'Describe a topic and the AI generates the quiz. An AI coach explains every answer, and teachers create their own classes.',
+    'work.c1a': 'Generative AI', 'work.c1b': 'AI coach', 'work.c1c': 'Teacher area',
+    'work.aria2': 'MYLOC.DZ — open the site', 'work.cat2': 'Car rental · Algiers',
+    'work.d2': 'Bilingual French/Arabic site: vehicle catalogue, search by dates and agency, WhatsApp booking and a client area.',
+    'work.c2a': 'French / عربي', 'work.c2b': 'Booking', 'work.c2c': 'Client area',
+    'work.aria3': 'Intel Trade by CA — open the site', 'work.cat3': 'Client site · Security consulting & audit',
+    'work.d3': 'Trilingual site (French, English, Dutch) for a security consulting and audit firm: eight solution areas, AI use cases, FAQ and online audit requests.',
+    'work.c3a': '3 languages', 'work.c3b': 'Audit request', 'work.c3c': 'Hosting & support',
+    'work.aria4': 'StudentHub — open the site', 'work.cat4': 'Student platform',
+    'work.d4': 'A community where students help each other: coursework support, resource sharing and a space for verified students.',
+    'work.c4a': 'Community', 'work.c4b': 'Resource sharing', 'work.c4c': 'French / English',
+    'ind.head': 'One system to run your whole business', 'ind.lead': 'Sales, stock, customers, invoices and loyalty, all connected. Try it: click <b>Sell</b>.',
+    'ind.title': 'AS Operations · Demo store', 'ind.live': 'Live',
+    'ind.d1': 'Dashboard', 'ind.d2': 'Stock', 'ind.d3': 'Sales', 'ind.d4': 'Customers', 'ind.d5': 'Invoices', 'ind.d6': 'Loyalty',
+    'ind.k1': 'Today’s revenue', 'ind.k2': 'Orders', 'ind.k3': 'Customers', 'ind.k4': 'Sales · 12 h',
+    'ind.p1': 'Stock', 'ind.p2': 'Activity', 'ind.b1': 'Sell', 'ind.b2': 'Delivery received', 'ind.b3': 'New customer', 'ind.hint': '← Try it',
+    'ind.m1': 'Stock', 'ind.m2': 'Sales', 'ind.m3': 'Customers', 'ind.m4': 'Invoices', 'ind.m5': 'Loyalty', 'ind.m6': 'Dashboards',
+    'ind.note': 'Interactive demo with sample data.',
+    'meth.head': 'A simple, transparent method', 'meth.lead': 'Four steps, and you always know where your project stands.',
+    'meth.s1': 'Listening', 'meth.s1d': 'We come on site to understand your business and find what is costing you time.',
+    'meth.s2': 'Prototype', 'meth.s2d': 'You see and test your future tool before a single line of final code is written.',
+    'meth.s3': 'Development', 'meth.s3d': 'Delivered in stages: every version goes live, tested by your own teams.',
+    'meth.s4': 'Support', 'meth.s4d': 'Training, maintenance and new features, over the long term.',
+    'meth.v1h': 'Discovery workshop', 'meth.v1e': 'On site',
+    'meth.c1': 'We recount the stock by hand every evening.', 'meth.c2': 'How much time does that take you?',
+    'meth.c3': 'Two hours, sometimes more. And we often get it wrong.', 'meth.c4': 'And supplier orders?',
+    'meth.c5': 'In a notebook… when we remember.',
+    'meth.ins1': 'Finding', 'meth.ins1b': '≈ 2 h lost every day', 'meth.ins1c': '→ inventory and restocking to automate',
+    'meth.v2h': 'Interactive prototype', 'meth.ok1': 'Approved by the client', 'meth.ok1q': '“This is exactly what we need.”',
+    'meth.rel1': 'v0.1 · Stock', 'meth.rel2': 'v0.2 · Alerts', 'meth.rel3': 'v1.0 · Live',
+    'meth.kpis': ['€1,240', '38', '86'],
+    'meth.code': [
+      ['c', '// Automatic restocking'],
+      ['', '<k>export async function</k> <f>checkStock</f>(product) {'],
+      ['', '  <k>if</k> (product.stock <= product.threshold) {'],
+      ['', '    <k>await</k> <f>orderSupplier</f>(product, <n>30</n>);'],
+      ['', '    <f>notify</f>(<s>"Restocking started: "</s> + product.name);'],
+      ['', '  }'],
+      ['', '}']
+    ],
+    'meth.v4h': 'Your system, monitored', 'meth.v4e': 'This month', 'meth.up': 'Uptime',
+    'meth.t1g': 'Request', 'meth.t1': 'Excel export of sales', 'meth.t1e': 'Delivered in 48 h ✓',
+    'meth.t2g': 'Training', 'meth.t2': 'Onboarding for 6 employees', 'meth.t2e': 'Completed ✓',
+    'meth.t3g': 'Update', 'meth.t3': 'New loyalty card', 'meth.t3e': 'Deployed ✓',
+    'why.eye': 'Why AS Operations',
+    'why.text': 'No generic software. No middleman. No bad surprises. A system built for <em>the way you work</em>, by two founders you know <em>by their first names</em>.',
+    'why.sign': 'Founders of AS Operations',
+    'ft.k': 'A project? An idea?', 'ft.h': 'Let’s talk <span>today.</span>', 'ft.btn': 'Start a project',
+    'ft.brand': 'Custom software, ERP, CRM, loyalty and AI for shops and businesses.',
+    'ft.laF': 'France', 'ft.laD': '🇩🇿 Algeria', 'ft.laD2': 'Algeria', 'ft.laM': 'Email',
+    'ft.contact': 'Contact', 'ft.nav': 'Navigation',
+    'ft.n1': 'Services', 'ft.n2': 'Projects', 'ft.n3': 'ERP & CRM', 'ft.n4': 'Method', 'ft.n5': 'Why us', 'ft.n6': 'Contact',
+    'ft.rights': '© 2026 AS Operations. All rights reserved.', 'ft.legal': 'Legal notice', 'ft.privacy': 'Privacy', 'ft.top': 'Back to top',
+    'cm.k': 'Contact', 'cm.h': 'Tell us about your project',
+    'cm.desc': 'Fast replies, straight from the founders. Pick the channel that suits you.',
+    'cm.wFr': 'WhatsApp France', 'cm.wDz': 'WhatsApp Algeria',
+    'cm.legend': 'Or leave us a message', 'cm.need': 'Your need',
+    'cm.ch1': 'Site or app', 'cm.ch2': 'ERP / CRM', 'cm.ch3': 'Loyalty / QR', 'cm.ch4': 'AI', 'cm.ch5': 'Other',
+    'cm.lNom': 'Name', 'cm.lEnt': 'Company', 'cm.lCo': 'Email or phone', 'cm.lMsg': 'Message',
+    'cm.ph': 'Your business and what you would like to improve',
+    'cm.sendWa': 'Send on WhatsApp', 'cm.sendMail': 'By email', 'cm.close': 'Close',
+    'cm.errNom': 'Enter at least your name.', 'cm.errCo': 'Enter your email or phone number.',
+    'cm.okWa': '✓ Your WhatsApp is open: check it and press Send.',
+    'cm.okMail': '✓ Message sent! We will get back to you as soon as possible.',
+    'cm.okMto': '✓ Your mail app is open to send it.',
+    'cm.fail': 'Could not send right now. Reach us through the links above.', 'cm.subject': 'Project: ',
+    'cm.bGreet': 'Hello AS Operations,',
+    'cm.bIntro': 'I am %1%2. I am contacting you about: %3.',
+    'cm.bWant': 'My need:', 'cm.bNoWant': 'I will detail my needs in our first exchange.',
+    'cm.bReach': 'To reach me:', 'cm.bBye': 'Thank you and see you soon!',
+    'demo.products': ['Wireless headset', 'USB-C charger', 'Smart watch', 'Phone case'],
+    'demo.items': 'items', 'demo.customers': 'customers', 'demo.cards': 'active cards',
+    'demo.restock': 'Restocking', 'demo.thr': 'Min. ',
+    'demo.sale': 'Sale', 'demo.invoice': 'Invoice % sent', 'demo.deliv': 'Delivery received · ',
+    'demo.cliLog': 'New customer · loyalty card activated',
+    'demo.low': '% below threshold → supplier order prepared',
+    'demo.now': 'just now'
+  },
+  fr: {
+    'lang.aria': 'Passer à l’anglais',
+    'nav.aria': 'AS Operations, accueil', 'nav.services': 'Services', 'nav.projects': 'Réalisations', 'nav.erp': 'ERP & CRM', 'nav.method': 'Méthode', 'nav.cta': 'Parlons projet',
+    'hero.h1': 'Nous construisons les systèmes qui font avancer votre entreprise',
+    'hero.sline': 'Logiciels & applications sur mesure',
+    'hero.lead': 'Sites web, applications, fidélité digitale, ERP, CRM et intelligence artificielle, conçus sur mesure et reliés dans un seul écosystème.',
+    'hero.demo': 'Demander une démo', 'hero.explore': 'Découvrir nos services',
+    'scenes.1l': 'Logiciels & applications', 'scenes.1': 'Logiciels & applications sur mesure',
+    'scenes.2l': 'IA & cloud', 'scenes.2': 'Intelligence artificielle & cloud',
+    'scenes.3l': 'ERP & CRM', 'scenes.3': 'ERP & CRM sur mesure',
+    'story.aria': 'Avant et après AS Operations', 'story.kick': 'Aujourd’hui, dans beaucoup d’entreprises…',
+    'story.problems': ['Des cahiers.', 'Des fichiers Excel.', 'Des post-it partout.', 'Des appels oubliés.', 'Des stocks au hasard.'],
+    'story.final': 'Demain, <em>un seul système.</em>',
+    'story.finalP': 'Vos ventes, vos stocks, vos clients et vos équipes réunis dans un outil conçu pour vous.',
+    'feed.aria': 'Exemple d’activité dans un système AS Operations', 'feed.label': 'Exemple d’activité',
+    'feed.ago': 'il y a %',
+    'feed.events': [['Commande', 'n° 4821 validée', '2 s'], ['Stock', 'inventaire mis à jour', '5 s'], ['Assistant IA', 'réservation confirmée pour 4 personnes', '9 s'], ['Facture', 'F-2026-118 envoyée au client', '14 s'], ['Alerte', '« Édition limitée » sous le seuil, réappro proposée', '21 s'], ['CRM', 'nouveau client ajouté', '32 s'], ['Fidélité', '10e tampon, récompense débloquée', '40 s'], ['Production', 'ordre de fabrication OF-219 lancé', '1 min']],
+    'svc.head': 'Ce que nous construisons', 'svc.lead': 'Du commerce de quartier à la grande entreprise, chaque outil est conçu pour votre façon de travailler.',
+    'svc.slab': '01 — Sites & applications',
+    'svc.t1': 'Sites & applications', 'svc.d1': 'Des sites rapides et élégants, des applications mobiles pensées pour vos clients.', 'svc.t1a': 'Sites vitrines', 'svc.t1b': 'E-commerce', 'svc.t1c': 'Applis mobiles',
+    'svc.t2': 'Fidélité & paiement', 'svc.d2': 'Cartes de fidélité dans le téléphone, commande et paiement à table par QR code.', 'svc.t2a': 'Fidélité', 'svc.t2b': 'QR code', 'svc.t2c': 'Paiement',
+    'svc.t3': 'IA & automatisation', 'svc.d3': 'Assistants qui répondent à vos clients jour et nuit, tâches répétitives automatisées, données hébergées en sécurité.', 'svc.t3a': 'Assistants IA', 'svc.t3b': 'Automatisations', 'svc.t3c': 'Cloud',
+    'svc.t4': 'ERP & CRM', 'svc.d4': 'Stocks, production, achats, clients et facturation réunis dans un même outil, en temps réel.', 'svc.t4a': 'Stocks', 'svc.t4b': 'Production', 'svc.t4c': 'CRM', 'svc.t4d': 'Facturation',
+    'work.head': 'Des projets en ligne, utilisés pour de vrai', 'work.lead': 'Plateformes, sites clients et outils que nous avons conçus et développés de A à Z.',
+    'work.live': 'En ligne', 'work.visit': 'Visiter le site <b>↗</b>',
+    'work.aria1': 'QuiZone — ouvrir le site', 'work.cat1': 'Plateforme IA · Éducation',
+    'work.d1': 'Décrivez un sujet, l’intelligence artificielle génère le quiz. Un coach IA explique chaque réponse et les professeurs créent leurs propres classes.',
+    'work.c1a': 'IA générative', 'work.c1b': 'Coach IA', 'work.c1c': 'Espace professeurs',
+    'work.aria2': 'MYLOC.DZ — ouvrir le site', 'work.cat2': 'Location de voitures · Alger',
+    'work.d2': 'Site bilingue français / arabe : catalogue de véhicules, recherche par dates et par agence, réservation sur WhatsApp et espace client.',
+    'work.c2a': 'Français / عربي', 'work.c2b': 'Réservation', 'work.c2c': 'Espace client',
+    'work.aria3': 'Intel Trade by CA — ouvrir le site', 'work.cat3': 'Site client · Conseil & audit sécurité',
+    'work.d3': 'Site trilingue (français, anglais, néerlandais) pour une société de conseil et d’audit en sécurité : huit domaines de solutions, usages de l’IA, FAQ et demande d’audit en ligne.',
+    'work.c3a': '3 langues', 'work.c3b': 'Demande d’audit', 'work.c3c': 'Hébergement & suivi',
+    'work.aria4': 'StudentHub — ouvrir le site', 'work.cat4': 'Plateforme étudiante',
+    'work.d4': 'Communauté d’entraide entre étudiants : soutien sur les cours, partage de ressources et espace réservé aux étudiants vérifiés.',
+    'work.c4a': 'Communauté', 'work.c4b': 'Partage de ressources', 'work.c4c': 'Français / anglais',
+    'ind.head': 'Un seul système pour piloter toute votre activité', 'ind.lead': 'Ventes, stocks, clients, factures et fidélité, reliés entre eux. Essayez-le : cliquez sur <b>Vendre</b>.',
+    'ind.title': 'AS Operations · Boutique démo', 'ind.live': 'En direct',
+    'ind.d1': 'Tableau de bord', 'ind.d2': 'Stocks', 'ind.d3': 'Ventes', 'ind.d4': 'Clients', 'ind.d5': 'Factures', 'ind.d6': 'Fidélité',
+    'ind.k1': 'CA du jour', 'ind.k2': 'Commandes', 'ind.k3': 'Clients', 'ind.k4': 'Ventes · 12 h',
+    'ind.p1': 'Stock', 'ind.p2': 'Activité', 'ind.b1': 'Vendre', 'ind.b2': 'Livraison reçue', 'ind.b3': 'Nouveau client', 'ind.hint': '← Essayez',
+    'ind.m1': 'Stocks', 'ind.m2': 'Ventes', 'ind.m3': 'Clients', 'ind.m4': 'Factures', 'ind.m5': 'Fidélité', 'ind.m6': 'Tableaux de bord',
+    'ind.note': 'Démonstration interactive avec des données d’exemple.',
+    'meth.head': 'Une méthode simple et transparente', 'meth.lead': 'Quatre étapes, et vous savez toujours où en est votre projet.',
+    'meth.s1': 'Écoute', 'meth.s1d': 'Nous venons sur le terrain comprendre votre activité et repérer ce qui vous fait perdre du temps.',
+    'meth.s2': 'Maquette', 'meth.s2d': 'Vous voyez et testez votre futur outil avant la moindre ligne de code définitive.',
+    'meth.s3': 'Développement', 'meth.s3d': 'Livraison par étapes : chaque version est en ligne, testée par vos équipes.',
+    'meth.s4': 'Accompagnement', 'meth.s4d': 'Formation, maintenance et nouvelles fonctionnalités, dans la durée.',
+    'meth.v1h': 'Atelier de découverte', 'meth.v1e': 'Sur place',
+    'meth.c1': 'On recompte le stock à la main tous les soirs.', 'meth.c2': 'Ça vous prend combien de temps\u00A0?',
+    'meth.c3': 'Deux heures, parfois plus. Et on se trompe souvent.', 'meth.c4': 'Et les commandes fournisseurs\u00A0?',
+    'meth.c5': 'Sur un cahier… quand on y pense.',
+    'meth.ins1': 'Constat', 'meth.ins1b': '≈ 2 h perdues chaque jour', 'meth.ins1c': '→ inventaire et réappro à automatiser',
+    'meth.v2h': 'Maquette interactive', 'meth.ok1': 'Validée par le client', 'meth.ok1q': '« C’est exactement ce qu’il nous faut. »',
+    'meth.rel1': 'v0.1 · Stocks', 'meth.rel2': 'v0.2 · Alertes', 'meth.rel3': 'v1.0 · En ligne',
+    'meth.kpis': ['1 240 €', '38', '86'],
+    'meth.code': [
+      ['c', '// Réapprovisionnement automatique'],
+      ['', '<k>export async function</k> <f>verifierStock</f>(produit) {'],
+      ['', '  <k>if</k> (produit.stock <= produit.seuil) {'],
+      ['', '    <k>await</k> <f>commanderFournisseur</f>(produit, <n>30</n>);'],
+      ['', '    <f>notifier</f>(<s>"Réappro lancée : "</s> + produit.nom);'],
+      ['', '  }'],
+      ['', '}']
+    ],
+    'meth.v4h': 'Suivi de votre système', 'meth.v4e': 'Ce mois-ci', 'meth.up': 'Disponibilité',
+    'meth.t1g': 'Demande', 'meth.t1': 'Ajouter un export Excel des ventes', 'meth.t1e': 'Livré en 48 h ✓',
+    'meth.t2g': 'Formation', 'meth.t2': 'Prise en main pour 6 employés', 'meth.t2e': 'Terminée ✓',
+    'meth.t3g': 'Mise à jour', 'meth.t3': 'Nouvelle carte de fidélité', 'meth.t3e': 'Déployée ✓',
+    'why.eye': 'Pourquoi AS Operations',
+    'why.text': 'Pas de logiciel générique. Pas d’intermédiaire. Pas de mauvaise surprise. Un système construit pour <em>votre façon de travailler</em>, par deux fondateurs que vous connaissez <em>par leur prénom</em>.',
+    'why.sign': 'Fondateurs d’AS Operations',
+    'ft.k': 'Un projet\u00A0? Une idée\u00A0?', 'ft.h': 'Parlons-en <span>aujourd’hui.</span>', 'ft.btn': 'Parlons projet',
+    'ft.brand': 'Logiciels sur mesure, ERP, CRM, fidélité et IA pour les commerces et les entreprises.',
+    'ft.laF': 'France', 'ft.laD': '🇩🇿 Algérie', 'ft.laD2': 'Algérie', 'ft.laM': 'Email',
+    'ft.contact': 'Contact', 'ft.nav': 'Navigation',
+    'ft.n1': 'Services', 'ft.n2': 'Réalisations', 'ft.n3': 'ERP & CRM', 'ft.n4': 'Méthode', 'ft.n5': 'Pourquoi nous', 'ft.n6': 'Contact',
+    'ft.rights': '© 2026 AS Operations. Tous droits réservés.', 'ft.legal': 'Mentions légales', 'ft.privacy': 'Confidentialité', 'ft.top': 'Revenir en haut',
+    'cm.k': 'Contact', 'cm.h': 'Parlons de votre projet',
+    'cm.desc': 'Réponse rapide, directement par les fondateurs. Choisissez le moyen qui vous arrange.',
+    'cm.wFr': 'WhatsApp France', 'cm.wDz': 'WhatsApp Algérie',
+    'cm.legend': 'Ou laissez-nous un message', 'cm.need': 'Votre besoin',
+    'cm.ch1': 'Site ou appli', 'cm.ch2': 'ERP / CRM', 'cm.ch3': 'Fidélité / QR', 'cm.ch4': 'IA', 'cm.ch5': 'Autre',
+    'cm.lNom': 'Nom', 'cm.lEnt': 'Entreprise', 'cm.lCo': 'E-mail ou téléphone', 'cm.lMsg': 'Message',
+    'cm.ph': 'Votre activité et ce que vous voulez améliorer',
+    'cm.sendWa': 'Envoyer sur WhatsApp', 'cm.sendMail': 'Par email', 'cm.close': 'Fermer',
+    'cm.errNom': 'Indiquez au moins votre nom.', 'cm.errCo': 'Indiquez votre e-mail ou téléphone.',
+    'cm.okWa': '✓ Votre WhatsApp s’est ouvert : vérifiez et appuyez sur Envoyer.',
+    'cm.okMail': '✓ Message envoyé ! Nous revenons vers vous au plus vite.',
+    'cm.okMto': '✓ Votre messagerie s’est ouverte pour l’envoi.',
+    'cm.fail': 'Envoi impossible pour le moment. Contactez-nous via les liens ci-dessus.', 'cm.subject': 'Projet : ',
+    'cm.bGreet': 'Bonjour AS Operations,',
+    'cm.bIntro': 'Je suis %1%2. Je vous contacte pour : %3.',
+    'cm.bWant': 'Mon besoin :', 'cm.bNoWant': 'Je vous détaillerai mon besoin à notre premier échange.',
+    'cm.bReach': 'Me joindre :', 'cm.bBye': 'Merci et à bientôt !',
+    'demo.products': ['Casque sans fil', 'Chargeur USB-C', 'Montre connectée', 'Coque de téléphone'],
+    'demo.items': 'articles', 'demo.customers': 'clients', 'demo.cards': 'cartes actives',
+    'demo.restock': 'Réappro en cours', 'demo.thr': 'Seuil ',
+    'demo.sale': 'Vente', 'demo.invoice': 'Facture % envoyée', 'demo.deliv': 'Livraison reçue · ',
+    'demo.cliLog': 'Nouveau client · carte de fidélité activée',
+    'demo.low': '% sous le seuil → commande fournisseur préparée',
+    'demo.now': 'à l’instant'
+  }
+};
+let LANG = 'en';
+try { LANG = localStorage.getItem('as-lang') || 'en'; } catch (_) { /* stockage indisponible */ }
+if (!STR[LANG]) LANG = 'en';
+const AFTER = [];
+const t = k => (STR[LANG] ?? STR.en)[k] ?? k;
+const applyStatic = () => {
+  document.documentElement.lang = LANG;
+  for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll('[data-i18n-html]')) el.innerHTML = t(el.dataset.i18nHtml);
+  for (const el of document.querySelectorAll('[data-i18n-attr]')) for (const p of (el.dataset.i18nAttr || '').split(',')) { const c = p.indexOf(':'); if (c > 0) el.setAttribute(p.slice(0, c), t(p.slice(c + 1))); }
+};
+const setLang = lang => {
+  if (!STR[lang] || lang === LANG) return;
+  LANG = lang;
+  try { localStorage.setItem('as-lang', lang); } catch (_) {}
+  applyStatic();
+  AFTER.forEach(f => f());
+};
+applyStatic();
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -840,15 +1074,23 @@ const nav = document.querySelector('nav');
 const onNav = () => nav.classList.toggle('solid', scrollY > 40);
 addEventListener('scroll', onNav, { passive: true }); onNav();
 
-const scenes = [
-  { label: 'Logiciels & applications', line: 'Logiciels & applications sur mesure', a: 0, b: 7.8 },
-  { label: 'IA & cloud', line: 'Intelligence artificielle & cloud', a: 7.8, b: 15.8 },
-  { label: 'ERP & CRM', line: 'ERP & CRM sur mesure', a: 15.8, b: 24.04 }
-];
 const vid = document.getElementById('bgv'), sl = document.getElementById('sl'), sc = document.getElementById('scenes');
-sc.innerHTML = scenes.map((x, k) => `<button type="button"><i></i>${x.label}</button>`).join('');
-const btns = [...sc.querySelectorAll('button')], bars = btns.map(b => b.querySelector('i'));
-let cur = -1;
+let scenes, btns, bars, cur = -1;
+const buildScenes = () => {
+  scenes = [
+    { label: t('scenes.1l'), line: t('scenes.1'), a: 0, b: 7.8 },
+    { label: t('scenes.2l'), line: t('scenes.2'), a: 7.8, b: 15.8 },
+    { label: t('scenes.3l'), line: t('scenes.3'), a: 15.8, b: 24.04 }
+  ];
+  sc.innerHTML = scenes.map((x, k) => `<button type="button"><i></i>${x.label}</button>`).join('');
+  btns = [...sc.querySelectorAll('button')];
+  bars = btns.map(b => b.querySelector('i'));
+  btns.forEach((b, k) => b.addEventListener('click', () => {
+    if (reduce || vid.paused) { setLine(k); bars.forEach((x, j) => x.style.width = j === k ? '100%' : '0'); return; }
+    vid.currentTime = scenes[k].a + .05;
+  }));
+};
+buildScenes();
 const setLine = k => {
   if (k === cur) return;
   cur = k;
@@ -857,10 +1099,7 @@ const setLine = k => {
   sl.classList.add('out');
   setTimeout(() => { sl.textContent = scenes[k].line; sl.classList.remove('out'); sl.classList.add('pre'); void sl.offsetWidth; sl.classList.remove('pre'); }, 420);
 };
-btns.forEach((b, k) => b.addEventListener('click', () => {
-  if (reduce || vid.paused) { setLine(k); bars.forEach((x, j) => x.style.width = j === k ? '100%' : '0'); return; }
-  vid.currentTime = scenes[k].a + .05;
-}));
+AFTER.push(() => { buildScenes(); setLine(cur < 0 ? 0 : cur); });
 if (reduce) { setLine(0); bars[0].style.width = '100%'; }
 else {
   vid.src = matchMedia('(max-width: 900px)').matches ? 'hero-720.mp4' : 'hero-1080.mp4';
@@ -883,6 +1122,7 @@ const splitWords = el => { let i = 0; el.innerHTML = el.textContent.trim().split
 document.querySelectorAll('h1.ws,h2.ws').forEach(splitWords);
 const h1 = document.getElementById('h1');
 requestAnimationFrame(() => setTimeout(() => h1.classList.add('go'), 150));
+AFTER.push(() => { document.querySelectorAll('h1.ws,h2.ws').forEach(splitWords); });
 
 
 const prog = document.getElementById('prog'), glow = document.getElementById('glow');
@@ -921,10 +1161,14 @@ if (!reduce) {
 }
 
 
-const problems = ['Des cahiers.', 'Des fichiers Excel.', 'Des post-it partout.', 'Des appels oubliés.', 'Des stocks au hasard.'];
 const cl = document.getElementById('chaosList');
-cl.innerHTML = problems.map(t => `<li><span>${t}</span></li>`).join('');
-const lis = [...cl.children], story = document.getElementById('story'), chaos = document.getElementById('chaos'), fin = document.getElementById('final'), pin = document.getElementById('pin');
+let lis;
+const buildProblems = () => {
+  cl.innerHTML = t('story.problems').map(x => `<li><span>${x}</span></li>`).join('');
+  lis = [...cl.children];
+};
+buildProblems();
+const story = document.getElementById('story'), chaos = document.getElementById('chaos'), fin = document.getElementById('final'), pin = document.getElementById('pin');
 const onStory = () => {
   const r = story.getBoundingClientRect(), total = r.height - innerHeight;
   const p = Math.max(0, Math.min(1, -r.top / Math.max(1, total)));
@@ -943,19 +1187,17 @@ const onStory = () => {
 };
 if (reduce) { lis.forEach(li => li.classList.add('on', 'x')); fin.classList.add('on'); }
 else { addEventListener('scroll', onStory, { passive: true }); onStory(); }
+AFTER.push(() => { buildProblems(); if (reduce) { lis.forEach(li => li.classList.add('on', 'x')); fin.classList.add('on'); } else onStory(); });
 
-const events = [
-  ['#7dd3fc', 'Commande', 'n° 4821 validée', '2 s'],
-  ['#86efac', 'Stock', 'inventaire mis à jour', '5 s'],
-  ['#c4b5fd', 'Assistant IA', 'réservation confirmée pour 4 personnes', '9 s'],
-  ['#7dd3fc', 'Facture', 'F-2026-118 envoyée au client', '14 s'],
-  ['#fbbf24', 'Alerte', '« Édition limitée » sous le seuil, réappro proposée', '21 s'],
-  ['#86efac', 'CRM', 'nouveau client ajouté', '32 s'],
-  ['#c4b5fd', 'Fidélité', '10e tampon, récompense débloquée', '40 s'],
-  ['#7dd3fc', 'Production', 'ordre de fabrication OF-219 lancé', '1 min']
-];
-const evHtml = events.map(([c, t, d, ago]) => `<div class="ev"><i style="background:${c};box-shadow:0 0 10px ${c}"></i><b>${t}</b><span>${d}</span><time>il y a ${ago}</time></div>`).join('');
-document.getElementById('frow').innerHTML = evHtml + evHtml;
+const events = () => t('feed.events');
+const FEED_T = ['#7dd3fc', '#86efac', '#c4b5fd', '#7dd3fc', '#fbbf24', '#86efac', '#c4b5fd', '#7dd3fc'];
+const buildEvents = () => {
+  const ago = s => t('feed.ago').replace('%', s);
+  const evHtml = events().map(([x, d, ago2], k) => `<div class="ev"><i style="background:${FEED_T[k]};box-shadow:0 0 10px ${FEED_T[k]}"></i><b>${x}</b><span>${d}</span><time>${ago(ago2)}</time></div>`).join('');
+  document.getElementById('frow').innerHTML = evHtml + evHtml;
+};
+buildEvents();
+AFTER.push(buildEvents);
 
 
 
@@ -974,10 +1216,16 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   const list = document.getElementById('slist'); if (!list) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rows = [...list.querySelectorAll('.srow')], fl = document.getElementById('sfloat'), vids = [...fl.querySelectorAll('video')], lab = document.getElementById('slab');
-  rows.forEach(r => { const t = r.querySelector('.st'); t.dataset.t = t.textContent.trim(); });
+  const stEls = rows.map(r => r.querySelector('.st'));
   const load = v => { if (!v.src && v.dataset.src) { v.src = v.dataset.src; } };
   const coarse = matchMedia('(pointer: coarse), (max-width: 900px)');
+  const refreshTitles = () => {
+    stEls.forEach(el => el.dataset.t = el.textContent.trim());
+    if (cur >= 0 && !coarse.matches) lab.textContent = rows[cur].querySelector('.sn').textContent + ' — ' + stEls[cur].dataset.t;
+  };
   let cur = -1;
+  refreshTitles();
+  AFTER.push(refreshTitles);
   const setOn = i => {
     if (i === cur) return; cur = i;
     rows.forEach((r, k) => r.classList.toggle('on', k === i));
@@ -1054,18 +1302,20 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   addEventListener('resize', render); render();
 
   // ---- demo state ----
-  const fmt = n => n.toLocaleString('fr-FR');
-  const eur = n => n.toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + ' €';
+  const loc = () => LANG === 'fr' ? 'fr-FR' : 'en-US';
+  const fmt = n => n.toLocaleString(loc());
+  const eur = n => LANG === 'fr' ? n.toLocaleString(loc(), { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + ' €' : '€' + n.toLocaleString(loc(), { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  const PN = () => t('demo.products');
   const P = [
-    { n: 'Casque sans fil', s: 46, max: 60, min: 10, pr: 79 },
-    { n: 'Chargeur USB-C', s: 128, max: 150, min: 20, pr: 19.9 },
-    { n: 'Montre connectée', s: 13, max: 40, min: 10, pr: 149 },
-    { n: 'Coque de téléphone', s: 84, max: 120, min: 15, pr: 24.9 }
+    { i: 0, s: 46, max: 60, min: 10, pr: 79, get n() { return PN()[0]; } },
+    { i: 1, s: 128, max: 150, min: 20, pr: 19.9, get n() { return PN()[1]; } },
+    { i: 2, s: 13, max: 40, min: 10, pr: 149, get n() { return PN()[2]; } },
+    { i: 3, s: 84, max: 120, min: 15, pr: 24.9, get n() { return PN()[3]; } }
   ];
   const S = { ca: 1240, cmd: 38, cli: 86, inv: 118, fid: 24, items: 312, spark: [6, 9, 7, 11, 10, 14, 12, 16, 15, 19, 18, 22] };
   const prods = document.getElementById('prods'), log = document.getElementById('alog');
   const drawP = hit => {
-    prods.innerHTML = P.map((p, i) => `<div class="prod${p.s <= p.min ? ' low' : ''}${i === hit ? ' hit' : ''}"><div class="nm">${p.n}<small class="${p.re ? 'w' : ''}">${p.re ? 'Réappro en cours' : 'Seuil ' + p.min}</small></div><div class="bar"><i style="width:${Math.min(100, p.s / p.max * 100)}%"></i></div><b>${p.s}</b></div>`).join('');
+    prods.innerHTML = P.map((p, i) => `<div class="prod${p.s <= p.min ? ' low' : ''}${i === hit ? ' hit' : ''}"><div class="nm">${p.n}<small class="${p.re ? 'w' : ''}">${p.re ? t('demo.restock') : t('demo.thr') + p.min}</small></div><div class="bar"><i style="width:${Math.min(100, p.s / p.max * 100)}%"></i></div><b>${p.s}</b></div>`).join('');
   };
   const spark = () => {
     const a = S.spark, lo = Math.min(...a), hi = Math.max(...a);
@@ -1075,16 +1325,16 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   const ping = (...ms) => ms.forEach(m => {
     sec.querySelectorAll(`[data-m="${m}"]`).forEach(el => { el.classList.add('ping'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('ping'), 1400); });
   });
-  const add = (c, txt, when = "à l'instant") => {
-    const li = document.createElement('li'); li.innerHTML = `<i style="background:${c};box-shadow:0 0 8px ${c}"></i><span>${txt}</span><time>${when}</time>`;
+  const add = (c, txt, when) => {
+    const li = document.createElement('li'); li.innerHTML = `<i style="background:${c};box-shadow:0 0 8px ${c}"></i><span>${txt}</span><time>${when || t('demo.now')}</time>`;
     log.prepend(li); while (log.children.length > 6) log.lastChild.remove();
   };
   const modTxt = () => {
-    document.getElementById('m-stock').textContent = fmt(S.items) + ' articles';
-    document.getElementById('m-sale').textContent = 'CA ' + eur(S.ca);
-    document.getElementById('m-cli').textContent = S.cli + ' clients';
+    document.getElementById('m-stock').textContent = fmt(S.items) + ' ' + t('demo.items');
+    document.getElementById('m-sale').textContent = (LANG === 'fr' ? 'CA ' : '') + eur(S.ca);
+    document.getElementById('m-cli').textContent = S.cli + ' ' + t('demo.customers');
     document.getElementById('m-inv').textContent = 'F-2026-' + S.inv;
-    document.getElementById('m-fid').textContent = S.fid + ' cartes actives';
+    document.getElementById('m-fid').textContent = S.fid + ' ' + t('demo.cards');
   };
   const act = {
     sell() {
@@ -1094,25 +1344,30 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       p.s -= q; S.items -= q; const amt = q * p.pr; S.ca += amt; S.cmd++; S.inv++;
       S.spark.push(S.spark[S.spark.length - 1] + 1 + Math.random() * 3); S.spark.shift();
       setK('kCa', eur(S.ca)); setK('kCmd', S.cmd); spark();
-      add('#7dd3fc', `Vente · ${q} × ${p.n} · ${amt.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}`);
-      add('#c4b5fd', `Facture F-2026-${S.inv} envoyée`);
+      add('#7dd3fc', `${t('demo.sale')} · ${q} × ${p.n} · ${amt.toLocaleString(loc(), { style: 'currency', currency: 'EUR' })}`);
+      add('#c4b5fd', t('demo.invoice').replace('%', 'F-2026-' + S.inv));
       ping('m-sale', 'm-inv', 'm-stock', 'm-dash');
-      if (p.s <= p.min && !p.re) { p.re = true; setTimeout(() => { add('#fbbf24', `${p.n} sous le seuil → commande fournisseur préparée`); ping('m-stock'); drawP(i); }, 600); }
+      if (p.s <= p.min && !p.re) { p.re = true; setTimeout(() => { add('#fbbf24', t('demo.low').replace('%', p.n)); ping('m-stock'); drawP(i); }, 600); }
       drawP(i); modTxt();
     },
     deliv() {
       const list = P.filter(p => p.re); const tgt = list.length ? list : [P[Math.floor(Math.random() * P.length)]];
-      tgt.forEach(p => { const add_ = Math.max(20, p.max - p.s - 5); p.s += add_; S.items += add_; p.re = false; add('#86efac', `Livraison reçue · +${add_} ${p.n}`); });
+      tgt.forEach(p => { const add_ = Math.max(20, p.max - p.s - 5); p.s += add_; S.items += add_; p.re = false; add('#86efac', t('demo.deliv') + add_ + ' ' + p.n); });
       drawP(P.indexOf(tgt[0])); ping('m-stock', 'm-dash'); modTxt();
     },
     cli() {
       S.cli++; S.fid++; setK('kCli', S.cli);
-      add('#86efac', 'Nouveau client · carte de fidélité activée');
+      add('#86efac', t('demo.cliLog'));
       ping('m-cli', 'm-fid'); modTxt();
     }
   };
   drawP(); spark(); modTxt();
-  [['#7dd3fc', 'Vente · 1 × Casque sans fil · 79,00 €', '2 min'], ['#c4b5fd', 'Facture F-2026-118 envoyée', '2 min'], ['#86efac', 'Nouveau client · carte de fidélité activée', '9 min']].reverse().forEach(e => add(...e));
+  const seedLog = () => {
+    while (log.children.length) log.firstChild.remove();
+    [['#7dd3fc', t('demo.sale') + ' · 1 × ' + P[0].n + ' · ' + (79).toLocaleString(loc(), { style: 'currency', currency: 'EUR' }), '2 min'], ['#c4b5fd', t('demo.invoice').replace('%', 'F-2026-118'), '2 min'], ['#86efac', t('demo.cliLog'), '9 min']].reverse().forEach(e => add(...e));
+  };
+  seedLog();
+  AFTER.push(() => { drawP(); modTxt(); seedLog(); });
   let user = false, auto = null;
   app.addEventListener('click', e => {
     const b = e.target.closest('[data-a]'); if (!b) return;
@@ -1135,23 +1390,17 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   const lis = [...sec.querySelectorAll('.msteps li')], vs = [...sec.querySelectorAll('.mv')], dots = [...sec.querySelectorAll('.mdots i')], ol = document.getElementById('msteps');
   const flat = matchMedia('(max-width: 900px), (prefers-reduced-motion: reduce)');
   sec.querySelectorAll('.upb i').forEach((b, k) => b.style.setProperty('--k', k));
-  sec.querySelectorAll('.wfk i').forEach((b, k) => b.dataset.v = ['1 240 €', '38', '86'][k]);
+  const setKpis = () => sec.querySelectorAll('.wfk i').forEach((b, k) => b.dataset.v = t('meth.kpis')[k]);
+  setKpis();
+  AFTER.push(setKpis);
   const code = document.getElementById('code'), rel = [...sec.querySelectorAll('.rel .v')];
-  const src = [
-    ['c', '// Réapprovisionnement automatique'],
-    ['', '<k>export async function</k> <f>verifierStock</f>(produit) {'],
-    ['', '  <k>if</k> (produit.stock <= produit.seuil) {'],
-    ['', '    <k>await</k> <f>commanderFournisseur</f>(produit, <n>30</n>);'],
-    ['', '    <f>notifier</f>(<s>"Réappro lancée : "</s> + produit.nom);'],
-    ['', '  }'],
-    ['', '}']
-  ];
   let typing = 0;
   const type = () => {
     const id = ++typing; code.innerHTML = ''; rel.forEach(r => r.classList.remove('go'));
-    const lines = src.map(([c, t]) => c === 'c' ? `<span class="c">${t}</span>` : t.replace(/<k>/g, '<span class="k">').replace(/<f>/g, '<span class="f">').replace(/<s>/g, '<span class="s">').replace(/<n>/g, '<span class="n">').replace(/<\/[kfsn]>/g, '</span>'));
+    const src = t('meth.code');
+    const lines = src.map(([c, t2]) => c === 'c' ? `<span class="c">${t2}</span>` : t2.replace(/<k>/g, '<span class="k">').replace(/<f>/g, '<span class="f">').replace(/<s>/g, '<span class="s">').replace(/<n>/g, '<span class="n">').replace(/<\/[kfsn]>/g, '</span>'));
     let li = 0, ci = 0;
-    const plain = src.map(([, t]) => t.replace(/<\/?[kfsn]>/g, ''));
+    const plain = src.map(([, t2]) => t2.replace(/<\/?[kfsn]>/g, ''));
     const tick = () => {
       if (id !== typing) return;
       if (li >= plain.length) { code.innerHTML = lines.join('\n') + ' <span class="cur"></span>'; rel.forEach((r, k) => setTimeout(() => id === typing && r.classList.add('go'), 300 + k * 600)); return; }
@@ -1188,6 +1437,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   }
   addEventListener('scroll', () => requestAnimationFrame(render), { passive: true });
   addEventListener('resize', render); render();
+  AFTER.push(() => { if (cur === 2 && !flat.matches) type(); });
 })();
 
 
@@ -1196,18 +1446,17 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 (() => {
   const sec = document.getElementById('pourquoi'), tx = document.getElementById('mftext'), sign = document.getElementById('mfsign');
   if (!sec || !tx) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wrap = node => {
     [...node.childNodes].forEach(n => {
       if (n.nodeType === 3) {
         const f = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.append(t); else { const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = t; f.append(sp); } });
+        n.textContent.split(/(\s+)/).forEach(t2 => { if (!t2) return; if (/^\s+$/.test(t2)) f.append(t2); else { const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = t2; f.append(sp); } });
         n.replaceWith(f);
       } else if (n.nodeType === 1) wrap(n);
     });
   };
-  wrap(tx);
-  const ws = [...tx.querySelectorAll('.w')], N = ws.length;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ws.forEach(w => w.style.opacity = 1); sign.style.opacity = 1; return; }
+  let ws = [], N = 0;
   let target = 0, cur = 0, raf = 0, last = -1;
   const read = () => { const r = sec.getBoundingClientRect(); target = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
   const paint = () => {
@@ -1216,7 +1465,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     if (cur !== last) {
       last = cur;
       const k = Math.min(1, cur / .8) * (N + 2);       // words lit so far (fractional)
-      for (let i = 0; i < N; i++) { const t = Math.min(1, Math.max(0, (k - i) / 2.2)); ws[i].style.opacity = (.13 + .87 * t).toFixed(3); }
+      for (let i = 0; i < N; i++) { const t2 = Math.min(1, Math.max(0, (k - i) / 2.2)); ws[i].style.opacity = (.13 + .87 * t2).toFixed(3); }
       const sg = Math.min(1, Math.max(0, (cur - .8) / .12));
       sign.style.opacity = sg.toFixed(3); sign.style.transform = `translateY(${((1 - sg) * 18).toFixed(1)}px)`;
       // gentle exit into the footer
@@ -1226,8 +1475,17 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     raf = cur !== target ? requestAnimationFrame(paint) : 0;
   };
   const kick = () => { read(); if (!raf) raf = requestAnimationFrame(paint); };
-  addEventListener('scroll', kick, { passive: true });
-  addEventListener('resize', kick); kick();
+  const init = () => {
+    tx.innerHTML = t('why.text');
+    wrap(tx);
+    ws = [...tx.querySelectorAll('.w')]; N = ws.length;
+    if (reduce) { ws.forEach(w => w.style.opacity = 1); sign.style.opacity = 1; return; }
+    addEventListener('scroll', kick, { passive: true });
+    kick();
+  };
+  addEventListener('resize', kick);
+  init();
+  AFTER.push(init);
 })();
 
 /* ===== Coordonnées : à remplacer par les vraies ===== */
@@ -1310,9 +1568,9 @@ const CONTACT = {
     e.preventDefault();
     const how = e.submitter ? e.submitter.value : 'wa';
     const nom = f.nom.value.trim();
-    if (!nom) { err.textContent = 'Indiquez au moins votre nom.'; f.nom.focus(); f.nom.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; }
+    if (!nom) { err.textContent = t('cm.errNom'); f.nom.focus(); f.nom.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; }
     const co = f.co.value.trim();
-    if (!co) { err.textContent = 'Indiquez votre e-mail ou téléphone.'; f.co.focus(); f.co.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; }
+    if (!co) { err.textContent = t('cm.errCo'); f.co.focus(); f.co.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; }
     err.textContent = '';
     const data = { via: how, nom, co, ent: f.ent.value.trim(), besoin: f.besoin.value, msg: f.msg.value.trim() };
     const btns = [...f.querySelectorAll('.cmsend button')];
@@ -1324,32 +1582,34 @@ const CONTACT = {
       if (r.ok) { ok = true; redirect = d.redirect || null; }
       else serverErr = typeof d.error === 'string' ? d.error : null;
     } catch (_) { /* API absente (hébergement statique) ou serveur injoignable */ }
-    // Message prérempli professionnel, identique pour WhatsApp et le repli email
+    // Message prérempli professionnel, dans la langue du visiteur, identique pour WhatsApp et le repli email
+    const BESOIN_KEY = { 'Site ou application': 'cm.ch1', 'ERP / CRM': 'cm.ch2', 'Fidélité ou QR code': 'cm.ch3', 'IA et automatisation': 'cm.ch4', 'Autre': 'cm.ch5' };
+    const besoinTxt = BESOIN_KEY[data.besoin] ? t(BESOIN_KEY[data.besoin]) : data.besoin;
     const body = [
-      'Bonjour AS Operations,',
+      t('cm.bGreet'),
       '',
-      `Je suis ${nom}${data.ent ? ', ' + data.ent : ''}. Je vous contacte pour : ${data.besoin}.`,
+      t('cm.bIntro').replace('%1', nom).replace('%2', data.ent ? ', ' + data.ent : '').replace('%3', besoinTxt),
       '',
-      data.msg ? `Mon besoin :\n${data.msg}` : 'Je vous détaillerai mon besoin à notre premier échange.',
+      data.msg ? `${t('cm.bWant')}\n${data.msg}` : t('cm.bNoWant'),
       '',
-      `Me joindre : ${co}`,
+      `${t('cm.bReach')} ${co}`,
       '',
-      'Merci et à bientôt !'
+      t('cm.bBye')
     ].join('\n');
     try {
       if (how === 'wa') {
         // le chat WhatsApp prérempli s'ouvre chez le visiteur : il n'a qu'à appuyer sur Envoyer
         window.open(`https://wa.me/${digits(CONTACT.fr)}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
-        err.textContent = '✓ Votre WhatsApp s\'est ouvert : vérifiez et appuyez sur Envoyer.';
+        err.textContent = t('cm.okWa');
       } else if (ok) {
-        err.textContent = '✓ Message envoyé ! Nous revenons vers vous au plus vite.';
+        err.textContent = t('cm.okMail');
         f.reset();
       } else {
-        window.open(`mailto:${CONTACT.mail}?subject=${encodeURIComponent('Projet : ' + data.besoin)}&body=${encodeURIComponent(body)}`, '_self');
-        err.textContent = serverErr ? '⚠ ' + serverErr : '✓ Votre messagerie s\'est ouverte pour l\'envoi.';
+        window.open(`mailto:${CONTACT.mail}?subject=${encodeURIComponent(t('cm.subject') + besoinTxt)}&body=${encodeURIComponent(body)}`, '_self');
+        err.textContent = serverErr ? '⚠ ' + serverErr : t('cm.okMto');
       }
     } catch (_) {
-      err.textContent = 'Envoi impossible pour le moment. Contactez-nous via les liens ci-dessus.';
+      err.textContent = t('cm.fail');
     } finally {
       btns.forEach(b => b.disabled = false);
     }
@@ -1361,6 +1621,16 @@ const CONTACT = {
   const ks = document.querySelectorAll('.wk'); if (!ks.length) return;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18 });
   ks.forEach(k => io.observe(k));
+})();
+
+/* Bascule EN / FR */
+(() => {
+  const pill = document.getElementById('lang');
+  if (!pill) return;
+  const sync = () => { pill.textContent = LANG === 'en' ? 'FR' : 'EN'; pill.setAttribute('aria-label', t('lang.aria')); pill.dataset.lang = LANG; };
+  pill.addEventListener('click', () => setLang(LANG === 'en' ? 'fr' : 'en'));
+  AFTER.push(sync);
+  sync();
 })();
 </script>
 <script src="lap3d.js" defer></script>
