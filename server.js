@@ -7,7 +7,7 @@ import nodemailer from 'nodemailer';
 const PORT = Number(process.env.PORT || 3000);
 
 // --- Destinataire des demandes ---
-const MAIL_TO = process.env.MAIL_TO || 'ahcenesahki@as-operation.com';
+const MAIL_TO = process.env.MAIL_TO || 'contact@as-operation.com';
 
 // --- Email : SMTP (nodemailer) ou Resend (API) — l'un des deux doit être configuré ---
 const smtpReady = !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
