@@ -18,7 +18,7 @@ const transporter = smtpReady ? nodemailer.createTransport({
   auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
 }) : null;
 const resendReady = !!process.env.RESEND_API_KEY;
-const MAIL_FROM = process.env.MAIL_FROM || '';
+const MAIL_FROM = process.env.MAIL_FROM || process.env.SMTP_USER || '';
 
 // --- WhatsApp (optionnel) : Cloud API — envoie la demande directement à l'équipe.
 //     Business-initiés : message texte libre uniquement dans la fenêtre 24 h, sinon
@@ -164,7 +164,13 @@ async function handleContact(req, res) {
     : undefined;
 
   if ((via === 'mail' && !mailOk) || (via === 'wa' && !mailOk && !waOk && !redirect)) {
-    return sendJson(res, 503, { error: 'Envoi impossible pour le moment. Réessayez, ou contactez-nous directement.' });
+    const unconfigured = !smtpReady || !MAIL_FROM;
+    console.error(unconfigured
+      ? 'config: envoyeur email absent (renseigne SMTP_HOST/PORT/USER/PASS dans Dokploy)'
+      : 'config ok mais envoi en echec — voir log mail ci-dessus');
+    return sendJson(res, 503, { error: unconfigured
+      ? `Le service email n'est pas encore configuré sur le serveur. Écrivez-nous directement à ${MAIL_TO} — réponse rapide.`
+      : 'Envoi impossible pour le moment. Réessayez, ou contactez-nous directement.' });
   }
 
   sendJson(res, 200, { ok: true, redirect, sent: waOk });
